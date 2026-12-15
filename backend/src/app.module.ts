@@ -16,6 +16,11 @@ import { MailModule } from './modules/mail/mail.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { UsersModule } from './modules/users/users.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
+import { EmployeesModule } from './modules/employees/employees.module';
+import { SchedulesModule } from './modules/schedules/schedules.module';
+import { AttendanceModule } from './modules/attendance/attendance.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -56,6 +61,11 @@ import { UsersModule } from './modules/users/users.module';
     AuthModule,
     UsersModule,
     SettingsModule,
+    CatalogModule,
+    EmployeesModule,
+    SchedulesModule,
+    AttendanceModule,
+    DashboardModule,
     HealthModule,
   ],
   providers: [

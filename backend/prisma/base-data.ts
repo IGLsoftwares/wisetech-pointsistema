@@ -1,5 +1,6 @@
 /** Dados-base compartilhados pelo seed de demonstração e pela inicialização de produção. */
 import type { PrismaClient } from '../src/generated/prisma/client';
+import { DEFAULT_LABOR_RULES, LABOR_RULES_KEY } from '../src/modules/schedules/labor-rules';
 import { DEFAULT_ROLES, PERMISSION_DESCRIPTIONS, type PermissionCode } from '../src/common/security/permissions.catalog';
 
 export const SYSTEM_DEPARTMENTS = ['Jurídico', 'Administrativo', 'Financeiro', 'Atendimento', 'Recursos Humanos'];
@@ -50,5 +51,10 @@ export async function ensureCompanyBaseData(prisma: PrismaClient, companyId: str
     const p = await prisma.position.upsert({ where: { companyId_name: { companyId, name } }, update: {}, create: { companyId, name, isSystem: true } });
     positions[name] = p.id;
   }
+  await prisma.systemSetting.upsert({
+    where: { companyId_key: { companyId, key: LABOR_RULES_KEY } },
+    update: {},
+    create: { companyId, key: LABOR_RULES_KEY, value: { ...DEFAULT_LABOR_RULES } },
+  });
   return { roleIds, departments, positions };
 }

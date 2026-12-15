@@ -3,7 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, ReqContext, RequirePermissions } from '../../common/decorators';
 import { PERMISSIONS } from '../../common/security/permissions.catalog';
 import type { AuthUser, RequestContext } from '../../common/types/auth-user';
-import { UpdateCompanyDto } from './dto/settings.dto';
+import { UpdateCompanyDto, UpdateLaborRulesDto } from './dto/settings.dto';
 import { SettingsService } from './settings.service';
 
 @ApiTags('Configurações')
@@ -24,5 +24,12 @@ export class SettingsController {
   @ApiOperation({ summary: 'Atualizar dados da empresa e fuso horário' })
   update(@CurrentUser() user: AuthUser, @Body() dto: UpdateCompanyDto, @ReqContext() ctx: RequestContext) {
     return this.settings.updateCompany(user, dto, ctx);
+  }
+
+  @Put('labor-rules')
+  @RequirePermissions(PERMISSIONS.SETTINGS_MANAGE)
+  @ApiOperation({ summary: 'Parâmetros legais da jornada (carga semanal máxima, descansos semanais — escala 5x2)' })
+  labor(@CurrentUser() user: AuthUser, @Body() dto: UpdateLaborRulesDto, @ReqContext() ctx: RequestContext) {
+    return this.settings.updateLaborRules(user, dto, ctx);
   }
 }

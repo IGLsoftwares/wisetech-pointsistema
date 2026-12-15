@@ -3,7 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditAction, AuditService } from '../audit/audit.service';
 import type { AuthUser, RequestContext } from '../../common/types/auth-user';
-import type { UpdateCompanyDto } from './dto/settings.dto';
+import type { UpdateCompanyDto, UpdateLaborRulesDto } from './dto/settings.dto';
+import { getLaborRules, LABOR_RULES_KEY } from '../schedules/labor-rules';
 
 /** Fusos do Brasil oferecidos por padrão; qualquer fuso IANA válido é aceito. */
 export const BRAZIL_TIMEZONES = [
@@ -46,6 +47,7 @@ export class SettingsService {
         passwordHash: 'Argon2id',
       },
       timezones: BRAZIL_TIMEZONES,
+      labor: await getLaborRules(this.prisma, actor.companyId),
     };
   }
 
@@ -62,5 +64,20 @@ export class SettingsService {
       );
       return after;
     });
+  }
+
+  async updateLaborRules(actor: AuthUser, dto: UpdateLaborRulesDto, ctx: RequestContext) {
+    const before = await getLaborRules(this.prisma, actor.companyId);
+    const { justification, ...changes } = dto;
+    const after = { ...before, ...changes };
+    await this.prisma.$transaction(async (tx) => {
+      await tx.systemSetting.upsert({
+        where: { companyId_key: { companyId: actor.companyId, key: LABOR_RULES_KEY } },
+        create: { companyId: actor.companyId, key: LABOR_RULES_KEY, value: after, updatedById: actor.id },
+        update: { value: after, updatedById: actor.id },
+      });
+      await this.audit.record({ companyId: actor.companyId, userId: actor.id, action: AuditAction.SETTINGS_CHANGE, entity: 'labor_rules', before, after, justification, context: ctx }, tx);
+    });
+    return after;
   }
 }

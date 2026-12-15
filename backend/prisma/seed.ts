@@ -16,6 +16,7 @@ import { PrismaClient } from '../src/generated/prisma/client';
 import { createPgAdapter } from '../src/prisma/pg-adapter';
 import { hashPassword } from '../src/common/security/password';
 import { ensureCompanyBaseData, ensurePermissions } from './base-data';
+import { seedDemoActivity } from './seed-demo-activity';
 
 const prisma = new PrismaClient({ adapter: createPgAdapter(process.env.DATABASE_URL!) });
 
@@ -288,6 +289,9 @@ async function main() {
       },
     });
   }
+
+  // Marcações, ocorrências e banco de horas de DEMONSTRAÇÃO (últimos dias) -----
+  await seedDemoActivity(prisma, company.id);
 
   // Notificação de boas-vindas ------------------------------------------------
   const admin = await prisma.user.findUniqueOrThrow({ where: { email: 'admin@wisetech.demo' } });
