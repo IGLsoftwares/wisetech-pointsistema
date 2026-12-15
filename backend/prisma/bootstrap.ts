@@ -10,8 +10,8 @@
  * e-mail já existir (não altera dados existentes).
  */
 import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
+import { createPgAdapter } from '../src/prisma/pg-adapter';
 import { checkPasswordPolicy, hashPassword } from '../src/common/security/password';
 import { ensureCompanyBaseData, ensurePermissions } from './base-data';
 
@@ -29,7 +29,7 @@ async function main() {
   const cnpj = process.env.BOOTSTRAP_COMPANY_CNPJ?.replace(/\D/g, '') || null;
   if (cnpj && cnpj.length !== 14) throw new Error('BOOTSTRAP_COMPANY_CNPJ deve ter 14 dígitos.');
 
-  const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+  const prisma = new PrismaClient({ adapter: createPgAdapter(process.env.DATABASE_URL!) });
   try {
     if (await prisma.user.findUnique({ where: { email } })) {
       throw new Error(`Já existe um usuário com o e-mail ${email}. Nada foi alterado.`);

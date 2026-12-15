@@ -26,7 +26,7 @@ export const envSchema = z
     THROTTLE_LOGIN_PER_MINUTE: z.coerce.number().int().min(1).default(10),
     THROTTLE_DEFAULT_PER_MINUTE: z.coerce.number().int().min(10).default(300),
     PASSWORD_RESET_TTL_MINUTES: z.coerce.number().int().min(5).max(240).default(30),
-    MAIL_TRANSPORT: z.enum(['log', 'memory', 'smtp']).default('log'),
+    MAIL_TRANSPORT: z.enum(['log', 'memory', 'smtp', 'disabled']).default('log'),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().int().optional(),
     SMTP_SECURE: bool.optional(),
@@ -39,8 +39,8 @@ export const envSchema = z
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production') {
-      if (env.MAIL_TRANSPORT !== 'smtp')
-        ctx.addIssue({ code: 'custom', path: ['MAIL_TRANSPORT'], message: 'Em produção use MAIL_TRANSPORT=smtp' });
+      if (env.MAIL_TRANSPORT !== 'smtp' && env.MAIL_TRANSPORT !== 'disabled')
+        ctx.addIssue({ code: 'custom', path: ['MAIL_TRANSPORT'], message: 'Em produção use MAIL_TRANSPORT=smtp (ou disabled, sem envio de e-mails)' });
       if (!env.COOKIE_SECURE)
         ctx.addIssue({ code: 'custom', path: ['COOKIE_SECURE'], message: 'Em produção COOKIE_SECURE deve ser true' });
       if (/dev|change-me|example/i.test(env.JWT_ACCESS_SECRET))

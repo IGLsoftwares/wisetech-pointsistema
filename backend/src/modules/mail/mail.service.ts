@@ -14,11 +14,12 @@ export interface MailMessage {
  *  - smtp:   envio real (obrigatório em produção).
  *  - log:    desenvolvimento — registra o e-mail no log do servidor.
  *  - memory: testes automatizados — mantém as mensagens em memória.
+ *  - disabled: nenhum e-mail é enviado (ambiente sem SMTP configurado); apenas registra um aviso.
  */
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
-  private readonly transport: 'log' | 'memory' | 'smtp';
+  private readonly transport: 'log' | 'memory' | 'smtp' | 'disabled';
   private transporter?: nodemailer.Transporter;
   readonly outbox: MailMessage[] = [];
 
@@ -37,6 +38,10 @@ export class MailService {
   async send(message: MailMessage): Promise<void> {
     if (this.transport === 'smtp' && this.transporter) {
       await this.transporter.sendMail({ from: this.config.get('MAIL_FROM'), ...message });
+      return;
+    }
+    if (this.transport === 'disabled') {
+      this.logger.warn(`Envio de e-mail desativado (MAIL_TRANSPORT=disabled); mensagem "${message.subject}" não enviada.`);
       return;
     }
     this.outbox.push(message);

@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/dist-seed
+backend/src/generated
+**/.env
+**/.env.test
+backups
+docs/screenshots
+frontend/e2e/screenshots

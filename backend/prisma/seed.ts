@@ -12,12 +12,12 @@
  * criar a estrutura base em um ambiente novo).
  */
 import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
+import { createPgAdapter } from '../src/prisma/pg-adapter';
 import { hashPassword } from '../src/common/security/password';
 import { ensureCompanyBaseData, ensurePermissions } from './base-data';
 
-const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const prisma = new PrismaClient({ adapter: createPgAdapter(process.env.DATABASE_URL!) });
 
 const DEMO_COMPANY_CNPJ = '00000000000191'; // CNPJ sintético de demonstração
 const DEFAULT_PASSWORD = process.env.SEED_DEFAULT_PASSWORD ?? 'WiseTech@2026';
