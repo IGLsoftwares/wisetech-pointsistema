@@ -20,7 +20,7 @@
 | Validação de entrada | `ValidationPipe` global com `whitelist` e `forbidNonWhitelisted` (campos desconhecidos são recusados) |
 | Cabeçalhos | Helmet na API; CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` no Caddy |
 | Segredos | Validados na inicialização (a API não sobe em produção com segredos de exemplo, SMTP ausente ou cookie inseguro); nunca versionados |
-| Credenciais de equipamentos | AES-256-GCM no servidor (`DATA_ENCRYPTION_KEY`); nunca enviadas ao navegador (Fase 6) |
+| Credenciais de equipamentos | AES-256-GCM no servidor (`DATA_ENCRYPTION_KEY`); nunca enviadas ao navegador nem gravadas na auditoria |
 | Logs | JSON estruturado com `x-request-id`; redação de `Authorization`, cookies e senhas |
 | Auditoria | Tabela somente-inserção protegida por trigger; campos sensíveis mascarados (`[PROTEGIDO]`) |
 | Integridade dos registros | Eventos originais e marcações não podem ser alterados nem excluídos (triggers) |
@@ -44,9 +44,9 @@ Justificativas aceitam PDF, JPG e PNG até 5 MB; a assinatura binária do arquiv
 ## LGPD e minimização de dados
 
 - O sistema armazena somente o necessário para a gestão da jornada: identificação (nome, CPF, matrícula), contato profissional, cargo, departamento e marcações.
-- **Nenhuma imagem facial ou template biométrico é armazenado.** O modelo de dados recebe apenas o evento de marcação (identificador do colaborador no equipamento + horário). Caso o terminal Hikvision envie imagens nos eventos, a integração (Fase 6) deverá descartá-las antes de persistir o `raw_payload`.
+- **Nenhuma imagem facial ou template biométrico é armazenado.** O modelo de dados recebe apenas o evento de marcação (identificador do colaborador no equipamento + horário). A integração descarta imagens e campos biométricos/binários dos eventos antes de gravar o `raw_payload` (função `minimizePayload`, coberta por testes).
 - O ambiente de demonstração usa apenas dados fictícios (CPFs sintéticos, e-mails `.invalid`).
-- Anexos de ocorrências (Fase 4) ficarão fora da área pública, com acesso controlado por permissão (`documents.read`) e registro em auditoria.
+- Anexos de ocorrências ficam fora da área pública (no banco), com acesso controlado por permissão (`documents.read`) e registro em auditoria.
 
 ## Pendências de conformidade (a definir antes da implantação)
 
