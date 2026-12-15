@@ -15,6 +15,8 @@ import { companySchema, type CompanyForm, type CompanyFormInput } from '@/schema
 import { ApiError } from '@/services/api';
 import { authService } from '@/services/auth.service';
 import { settingsService } from '@/services/system.service';
+import { laborService } from '@/services/modules.service';
+import type { SettingsResponse } from '@/types/system';
 
 export function SettingsPage() {
   const { can, setUser } = useAuth();
@@ -90,6 +92,8 @@ export function SettingsPage() {
           </form>
         </Card>
 
+        <LaborRulesCard labor={query.data!.labor} canManage={canManage} />
+
         <Card>
           <CardHeader title="Segurança" description="Políticas vigentes (definidas no servidor)." />
           <dl className="divide-y divide-line text-sm">
@@ -111,5 +115,55 @@ export function SettingsPage() {
         </Card>
       </div>
     </>
+  );
+}
+
+/** Parâmetros legais da jornada (escala 5x2): aplicados na criação/alteração de jornadas. */
+function LaborRulesCard({ labor, canManage }: { labor: SettingsResponse['labor']; canManage: boolean }) {
+  const toast = useToast();
+  const qc = useQueryClient();
+  const [hours, setHours] = useState(String(labor.maxWeeklyMinutes / 60));
+  const [rest, setRest] = useState(String(labor.minWeeklyRestDays));
+  const [enforcement, setEnforcement] = useState(labor.enforcement);
+  const [justification, setJustification] = useState('');
+  const [saving, setSaving] = useState(false);
+  const save = async () => {
+    setSaving(true);
+    try {
+      await laborService.update({ maxWeeklyMinutes: Math.round(Number(hours) * 60), minWeeklyRestDays: Number(rest), enforcement, justification: justification || undefined });
+      toast.success('Parâmetros da jornada salvos.');
+      setJustification('');
+      qc.invalidateQueries({ queryKey: ['settings'] });
+      qc.invalidateQueries({ queryKey: ['schedules'] });
+    } catch (e) {
+      toast.error('Não foi possível salvar.', e instanceof ApiError ? e.message : undefined);
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <Card className="xl:col-span-2">
+      <CardHeader title="Jornada de trabalho — parâmetros legais" description="Escala 5x2 com dois descansos semanais. Novas jornadas e alterações são verificadas contra estes limites." />
+      <div className="space-y-4 p-5">
+        <Alert tone="info">{labor.reference}</Alert>
+        <fieldset disabled={!canManage} className="grid gap-4 sm:grid-cols-3">
+          <Select label="Carga semanal máxima" value={hours} onChange={(e) => setHours(e.target.value)}>
+            <option value="40">40 horas</option>
+            <option value="42">42 horas (período de transição)</option>
+            <option value="44">44 horas (regra anterior)</option>
+          </Select>
+          <Select label="Descansos a cada 7 dias" value={rest} onChange={(e) => setRest(e.target.value)}>
+            <option value="2">2 dias (escala 5x2)</option>
+            <option value="1">1 dia (escala 6x1)</option>
+          </Select>
+          <Select label="Quando uma jornada violar" value={enforcement} onChange={(e) => setEnforcement(e.target.value as 'BLOCK' | 'WARN')}>
+            <option value="BLOCK">Bloquear o cadastro</option>
+            <option value="WARN">Apenas alertar</option>
+          </Select>
+          <Textarea label="Justificativa" rows={2} value={justification} onChange={(e) => setJustification(e.target.value)} wrapperClassName="sm:col-span-3" hint="Registrada na auditoria." />
+        </fieldset>
+        {canManage && <Button loading={saving} onClick={save}>Salvar parâmetros</Button>}
+      </div>
+    </Card>
   );
 }

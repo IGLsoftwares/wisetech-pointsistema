@@ -192,6 +192,134 @@ async function login(page, { email, password }) {
     await c.close();
   });
 
+  // ---------------- Fases 2–6 (RH) ----------------
+  const rhCtx2 = await newCtx({ acceptDownloads: true });
+  const rh2 = await rhCtx2.newPage();
+  watch(rh2);
+  await login(rh2, RH);
+  await rh2.waitForURL('**/dashboard');
+
+  await test('dashboard mostra indicadores e gráficos calculados', async () => {
+    await rh2.getByText('Presentes hoje').waitFor();
+    await rh2.getByText('Comparativo por departamento').waitFor();
+    assert.ok((await rh2.locator('.recharts-surface').count()) >= 4, 'gráficos não renderizados');
+  });
+
+  await test('cadastra colaborador com CPF validado', async () => {
+    await rh2.goto(`${BASE}/colaboradores`);
+    await rh2.getByRole('button', { name: 'Novo colaborador' }).click();
+    const dlg = rh2.getByRole('dialog');
+    await dlg.getByLabel('Nome completo').fill(`Colaborador E2E ${run}`);
+    await dlg.getByLabel('CPF').fill('123.456.789-00');
+    await dlg.getByLabel('Matrícula').fill(`E2E-${run}`);
+    await dlg.getByLabel('Cargo').selectOption({ index: 1 });
+    await dlg.getByLabel('Departamento').selectOption({ index: 1 });
+    await dlg.getByLabel('Data de admissão').fill('2026-12-01');
+    await dlg.getByRole('button', { name: 'Cadastrar' }).click();
+    await dlg.getByText('CPF inválido.').waitFor();
+    // CPF sintético válido derivado da execução
+    const base = String(800000000 + (parseInt(run, 36) % 99999999)).slice(0, 9).split('').map(Number);
+    const dv = (arr, f) => { const r = (arr.reduce((s, d, i) => s + d * (f - i), 0) * 10) % 11; return r === 10 ? 0 : r; };
+    const d1 = dv(base, 10); const d2 = dv([...base, d1], 11);
+    await dlg.getByLabel('CPF').fill([...base, d1, d2].join(''));
+    await dlg.getByRole('button', { name: 'Cadastrar' }).click();
+    await rh2.getByText('Colaborador cadastrado.').waitFor();
+  });
+
+  await test('controle de ponto: correção administrativa preserva a marcação original', async () => {
+    await rh2.goto(`${BASE}/ponto`);
+    await rh2.locator('tbody tr').first().click();
+    const drawer = rh2.getByRole('dialog');
+    await drawer.getByText('Marcações registradas').waitFor();
+    await drawer.getByRole('button', { name: 'Abonar minutos' }).click();
+    await drawer.getByLabel('Minutos abonados').fill('5');
+    await drawer.getByLabel('Justificativa').fill('Abono de teste E2E autorizado');
+    await drawer.getByRole('button', { name: 'Registrar correção' }).click();
+    await rh2.getByText('Correção registrada.').waitFor();
+    await drawer.getByText('Abono · 00:05').first().waitFor();
+    await rh2.keyboard.press('Escape');
+  });
+
+  await test('ocorrências: falta exige classificação; aprovação com parecer', async () => {
+    await rh2.goto(`${BASE}/ocorrencias`);
+    await rh2.locator('tbody tr').first().click();
+    const drawer = rh2.getByRole('dialog');
+    await drawer.getByLabel('Justificativa').fill('Justificativa apresentada pelo colaborador (E2E)');
+    await drawer.getByRole('button', { name: 'Enviar justificativa' }).click();
+    await rh2.getByText('Justificativa registrada.').waitFor();
+    await drawer.getByLabel('Classificação final').selectOption('JUSTIFIED_ABSENCE');
+    await drawer.getByLabel('Parecer').fill('Aprovado no teste E2E');
+    await drawer.getByRole('button', { name: 'Registrar análise' }).click();
+    await rh2.getByText('Análise registrada.').waitFor();
+    await rh2.keyboard.press('Escape');
+  });
+
+  await test('jornadas: escala 6x1 é recusada pela regra 5x2', async () => {
+    await rh2.goto(`${BASE}/jornadas`);
+    await rh2.getByText('Regra 5×2').first().waitFor().catch(() => rh2.getByText('Regra 5x2').first().waitFor());
+    await rh2.getByRole('button', { name: 'Nova jornada' }).click();
+    const dlg = rh2.getByRole('dialog');
+    await dlg.getByLabel('Nome').fill(`6x1 E2E ${run}`);
+    await dlg.getByLabel('Dia de trabalho').nth(6).check();
+    await dlg.locator('input[aria-label="start"]').nth(6).fill('08:00');
+    await dlg.locator('input[aria-label="end"]').nth(6).fill('12:00');
+    await dlg.getByRole('button', { name: 'Criar jornada' }).click();
+    await dlg.getByText(/descanso/).first().waitFor();
+    await rh2.keyboard.press('Escape');
+  });
+
+  await test('relatórios: pré-visualização e download do PDF', async () => {
+    await rh2.goto(`${BASE}/relatorios`);
+    await rh2.getByRole('button', { name: 'Pré-visualizar' }).click();
+    await rh2.getByText(/Gerado em .* por Analista de RH/).waitFor();
+    const [dl] = await Promise.all([rh2.waitForEvent('download'), rh2.getByRole('button', { name: 'PDF' }).click()]);
+    assert.match(dl.suggestedFilename(), /\.pdf$/);
+    const file = await dl.path();
+    assert.equal(fs.readFileSync(file).subarray(0, 4).toString(), '%PDF');
+  });
+
+  await test('importação: valida e importa somente linhas válidas', async () => {
+    await rh2.goto(`${BASE}/importacoes`);
+    const d = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10).split('-').reverse().join('/');
+    const m = Math.floor(Date.now() / 60000) % 200;
+    const hh = (x) => `0${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+    const csv = ['matricula;data;hora', `E2E-${run};${d};${hh(m)}`, `NAOEXISTE;${d};${hh(m)}`].join('\n');
+    await rh2.locator('input[type=file]').setInputFiles({ name: `e2e-${run}.csv`, mimeType: 'text/csv', buffer: Buffer.from(csv) });
+    await rh2.getByText('Amostra').waitFor();
+    await rh2.getByLabel('Essa coluna contém').selectOption('REGISTRATION');
+    await rh2.getByRole('button', { name: 'Validar' }).click();
+    await rh2.getByText('Colaborador não encontrado', { exact: false }).waitFor();
+    await rh2.getByRole('button', { name: /Importar 1 linha/ }).click();
+    await rh2.getByText('Importação concluída', { exact: true }).waitFor();
+  });
+
+  await test('equipamentos: RH consulta, mas não cadastra', async () => {
+    await rh2.goto(`${BASE}/equipamentos`);
+    await rh2.getByText('Terminal de ponto — Recepção').waitFor();
+    assert.equal(await rh2.getByRole('button', { name: 'Cadastrar equipamento' }).count(), 0);
+  });
+  await rhCtx2.close();
+
+  await test('equipamentos: administrador cadastra adaptador de demonstração e sincroniza', async () => {
+    const adminCtx = await newCtx();
+    const page = await adminCtx.newPage();
+    watch(page);
+    await login(page, ADMIN);
+    await page.waitForURL('**/dashboard');
+    await page.goto(`${BASE}/equipamentos`);
+    await page.getByRole('button', { name: 'Cadastrar equipamento' }).click();
+    const dlg = page.getByRole('dialog');
+    await dlg.getByLabel('Nome').fill(`Demo E2E ${run}`);
+    await dlg.getByLabel('Forma de integração').selectOption('DEMO');
+    await dlg.getByRole('button', { name: 'Salvar' }).click();
+    await page.getByText('Equipamento salvo.').waitFor();
+    await page.locator('div.rounded-2xl', { hasText: `Demo E2E ${run}` }).first().getByRole('button', { name: 'Detalhes e eventos' }).click();
+    const drawer = page.getByRole('dialog');
+    await drawer.getByRole('button', { name: 'Sincronizar' }).click();
+    await drawer.getByText(/recebido\(s\)/).waitFor();
+    await adminCtx.close();
+  });
+
   await test('nenhum erro de JavaScript não tratado durante a navegação', async () => {
     assert.deepEqual(consoleErrors, []);
   });

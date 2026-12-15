@@ -156,3 +156,33 @@ export const api = {
   patch: <T>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'PATCH', body }),
   delete: <T>(path: string) => apiRequest<T>(path, { method: 'DELETE' }),
 };
+
+/** Envio multipart (arquivos). O token é anexado e a sessão é renovada se necessário. */
+export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  const send = () => fetch(`${API_BASE}${path}`, { method: 'POST', body: form, credentials: 'include', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} });
+  let res = await send().catch(() => {
+    throw new ApiError(0, 'Sem conexão com o servidor.', 'NETWORK_ERROR');
+  });
+  if (res.status === 401 && (await refreshSession())) res = await send();
+  if (!res.ok) throw await parseError(res);
+  return (await res.json()) as T;
+}
+
+/** Download autenticado (relatórios, anexos): salva o arquivo pelo navegador. */
+export async function apiDownload(path: string, query?: RequestOptions['query'], fallbackName = 'arquivo'): Promise<void> {
+  const url = buildUrl(path, query);
+  const get = () => fetch(url, { credentials: 'include', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} });
+  let res = await get();
+  if (res.status === 401 && (await refreshSession())) res = await get();
+  if (!res.ok) throw await parseError(res);
+  const blob = await res.blob();
+  const cd = res.headers.get('content-disposition') ?? '';
+  const name = decodeURIComponent(/filename\*=UTF-8''([^;]+)/.exec(cd)?.[1] ?? /filename="?([^";]+)"?/.exec(cd)?.[1] ?? fallbackName);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+}

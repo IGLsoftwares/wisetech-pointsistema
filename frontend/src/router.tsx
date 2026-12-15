@@ -9,13 +9,31 @@ import { LoginPage } from '@/pages/auth/LoginPage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
 import { ProfilePage } from '@/pages/profile/ProfilePage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
-import { DashboardPage } from '@/pages/system/DashboardPage';
-import { ModulePlannedPage } from '@/pages/system/ModulePlannedPage';
+import { DashboardPage } from '@/pages/dashboard/DashboardPage';
+import { EmployeesPage } from '@/pages/employees/EmployeesPage';
+import { EmployeeProfilePage } from '@/pages/employees/EmployeeProfilePage';
+import { AttendancePage } from '@/pages/attendance/AttendancePage';
+import { FrequencyPage } from '@/pages/attendance/FrequencyPage';
+import { OccurrencesPage } from '@/pages/occurrences/OccurrencesPage';
+import { TimeBankPage } from '@/pages/timebank/TimeBankPage';
+import { SchedulesPage } from '@/pages/schedules/SchedulesPage';
+import { ReportsPage } from '@/pages/reports/ReportsPage';
+import { DevicesPage } from '@/pages/devices/DevicesPage';
+import { ImportsPage } from '@/pages/imports/ImportsPage';
 import { NotFoundPage, RouteErrorPage } from '@/pages/system/StatusPages';
 import { UsersPage } from '@/pages/users/UsersPage';
 
-const IMPLEMENTED: Record<string, React.ReactNode> = {
+const PAGES: Record<string, React.ReactNode> = {
   '/dashboard': <DashboardPage />,
+  '/colaboradores': <EmployeesPage />,
+  '/ponto': <AttendancePage />,
+  '/frequencia': <FrequencyPage />,
+  '/ocorrencias': <OccurrencesPage />,
+  '/banco-de-horas': <TimeBankPage />,
+  '/jornadas': <SchedulesPage />,
+  '/relatorios': <ReportsPage />,
+  '/equipamentos': <DevicesPage />,
+  '/importacoes': <ImportsPage />,
   '/usuarios': <UsersPage />,
   '/auditoria': <AuditPage />,
   '/configuracoes': <SettingsPage />,
@@ -38,8 +56,9 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/dashboard" replace /> },
       ...NAV_ITEMS.map((item) => ({
         path: item.path.slice(1),
-        element: <RequirePermission permission={item.permission}>{IMPLEMENTED[item.path] ?? <ModulePlannedPage />}</RequirePermission>,
+        element: <RequirePermission permission={item.permission}>{PAGES[item.path]}</RequirePermission>,
       })),
+      { path: 'colaboradores/:id', element: <RequirePermission permission="employees.read"><EmployeeProfilePage /></RequirePermission> },
       { path: 'perfil', element: <ProfilePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

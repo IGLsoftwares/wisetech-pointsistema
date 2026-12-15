@@ -41,36 +41,3 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/auditoria', label: 'Auditoria', icon: ShieldCheck, permission: 'audit.read', phase: 1, description: 'Trilha de auditoria imutável' },
   { path: '/configuracoes', label: 'Configurações', icon: Settings, permission: 'settings.read', phase: 1, description: 'Empresa, fuso horário e segurança' },
 ];
-
-export const PLANNED_FEATURES: Record<string, string[]> = {
-  '/dashboard': [
-    'Indicadores: colaboradores, presentes, ausentes, atrasados, em intervalo, sem entrada',
-    'Horas trabalhadas, horas extras, banco de horas e ocorrências pendentes',
-    'Gráficos de frequência diária, semanal e mensal, atrasos, faltas e horas extras',
-    'Atividades recentes e status do equipamento, com filtros por período e departamento',
-  ],
-  '/colaboradores': [
-    'Cadastro completo (CPF, matrícula, cargo, departamento, jornada, ID Hikvision)',
-    'Pesquisa, filtros, desativação sem perda de histórico e perfil individual',
-    'Departamentos personalizados',
-  ],
-  '/ponto': [
-    'Tabela de marcações com entrada, intervalo, saída, total, previsto, saldo e situação',
-    'Visualização diária e mensal, detalhes do dia e origem do registro',
-    'Correções administrativas separadas, com justificativa e rastreabilidade',
-  ],
-  '/frequencia': ['Apuração por colaborador e período', 'Motor de cálculo em minutos (virada de dia, noturno, feriados, folgas)'],
-  '/ocorrencias': [
-    'Faltas, atrasos, saídas antecipadas, atestados e folgas',
-    'Justificativas com anexos protegidos, análise, aprovação e rejeição',
-  ],
-  '/banco-de-horas': ['Saldo, créditos, débitos e compensações', 'Extrato individual rastreável, conforme instrumento aplicável'],
-  '/jornadas': ['Jornadas fixas, escalas e flexíveis', 'Tolerâncias, intervalos, noturno e histórico com data de vigência'],
-  '/relatorios': ['Espelho de ponto e 10 relatórios obrigatórios', 'Exportação PDF, XLSX e CSV com pré-visualização'],
-  '/equipamentos': [
-    'Cadastro e teste de conexão (ISAPI, Push SDK, HikCentral OpenAPI)',
-    'Sincronização incremental, idempotente, com controle de falhas',
-    'Credenciais criptografadas no servidor',
-  ],
-  '/importacoes': ['Fluxo guiado: leitura, mapeamento, validação, duplicidades e confirmação', 'Histórico com totais processados'],
-};

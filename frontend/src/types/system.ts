@@ -37,4 +37,5 @@ export interface SettingsResponse {
     passwordHash: string;
   };
   timezones: string[];
+  labor: { maxWeeklyMinutes: number; minWeeklyRestDays: number; enforcement: 'BLOCK' | 'WARN'; reference: string };
 }
