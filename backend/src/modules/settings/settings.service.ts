@@ -1,0 +1,66 @@
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AuditAction, AuditService } from '../audit/audit.service';
+import type { AuthUser, RequestContext } from '../../common/types/auth-user';
+import type { UpdateCompanyDto } from './dto/settings.dto';
+
+/** Fusos do Brasil oferecidos por padrão; qualquer fuso IANA válido é aceito. */
+export const BRAZIL_TIMEZONES = [
+  'America/Manaus', 'America/Sao_Paulo', 'America/Belem', 'America/Fortaleza', 'America/Recife', 'America/Bahia',
+  'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco',
+  'America/Noronha', 'America/Araguaina', 'America/Maceio', 'America/Santarem', 'America/Eirunepe',
+];
+
+export function isValidTimezone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat('pt-BR', { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+@Injectable()
+export class SettingsService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+    private readonly config: ConfigService,
+  ) {}
+
+  async get(actor: AuthUser) {
+    const company = await this.prisma.company.findUniqueOrThrow({
+      where: { id: actor.companyId },
+      select: { id: true, name: true, legalName: true, cnpj: true, timezone: true, isDemo: true, updatedAt: true },
+    });
+    return {
+      company,
+      security: {
+        accessTokenTtlSeconds: this.config.get('ACCESS_TOKEN_TTL_SECONDS'),
+        refreshTokenTtlDays: this.config.get('REFRESH_TOKEN_TTL_DAYS'),
+        sessionIdleTimeoutMinutes: this.config.get('SESSION_IDLE_TIMEOUT_MINUTES'),
+        loginMaxAttempts: this.config.get('LOGIN_MAX_ATTEMPTS'),
+        loginLockMinutes: this.config.get('LOGIN_LOCK_MINUTES'),
+        passwordResetTtlMinutes: this.config.get('PASSWORD_RESET_TTL_MINUTES'),
+        passwordHash: 'Argon2id',
+      },
+      timezones: BRAZIL_TIMEZONES,
+    };
+  }
+
+  async updateCompany(actor: AuthUser, dto: UpdateCompanyDto, ctx: RequestContext) {
+    if (dto.timezone && !isValidTimezone(dto.timezone)) throw new BadRequestException('Fuso horário inválido.');
+    const before = await this.prisma.company.findUniqueOrThrow({ where: { id: actor.companyId } });
+    const { justification, ...data } = dto;
+    if (data.cnpj === '') (data as { cnpj?: string | null }).cnpj = null;
+    return this.prisma.$transaction(async (tx) => {
+      const after = await tx.company.update({ where: { id: actor.companyId }, data });
+      await this.audit.record(
+        { companyId: actor.companyId, userId: actor.id, action: AuditAction.SETTINGS_CHANGE, entity: 'company', entityId: actor.companyId, before, after, justification, context: ctx },
+        tx,
+      );
+      return after;
+    });
+  }
+}

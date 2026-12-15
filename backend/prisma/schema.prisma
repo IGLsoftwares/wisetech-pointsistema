@@ -1,0 +1,943 @@
+// =============================================================================
+// WiseTech Point — Modelo de dados (PostgreSQL)
+// -----------------------------------------------------------------------------
+// Convenções:
+//  * Tabelas e colunas em snake_case no banco (@@map / @map).
+//  * Toda tabela de negócio possui company_id (arquitetura multiempresa).
+//  * Horários de jornada são armazenados em MINUTOS desde 00:00 (inteiros).
+//  * Durações (trabalhado, atraso, saldo…) são armazenadas em MINUTOS (inteiros).
+//  * Instantes de marcação são timestamptz (UTC); o fuso da empresa é aplicado
+//    no cálculo e na apresentação.
+//  * Eventos originais (device_events) e marcações recebidas (time_records)
+//    nunca são sobrescritos: correções ficam em attendance_adjustments.
+//  * audit_logs é somente-inserção (trigger no banco bloqueia UPDATE/DELETE).
+// =============================================================================
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -----------------------------------------------------------------------------
+// Enumerações
+// -----------------------------------------------------------------------------
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  ON_LEAVE
+  INACTIVE
+}
+
+enum ScheduleType {
+  FIXED // dias da semana fixos
+  ROTATION // escala cíclica (ex.: 12x36)
+  FLEXIBLE // carga diária sem horário fixo de entrada
+}
+
+enum OvertimePolicy {
+  NONE // não gera hora extra automaticamente (somente análise)
+  PAYROLL // destina para pagamento (após aprovação)
+  TIME_BANK // destina para banco de horas (após aprovação e se houver instrumento)
+  MANUAL // decisão caso a caso
+}
+
+enum DeviceConnector {
+  ISAPI
+  PUSH_SDK
+  HIKCENTRAL_OPENAPI
+  MANUAL_IMPORT
+  DEMO
+}
+
+enum DeviceStatus {
+  NOT_CONFIGURED
+  UNKNOWN
+  ONLINE
+  OFFLINE
+  ERROR
+}
+
+enum SyncStatus {
+  RUNNING
+  SUCCESS
+  PARTIAL
+  FAILED
+}
+
+enum EventSource {
+  DEVICE
+  IMPORT
+  DEMO
+}
+
+enum EventProcessingStatus {
+  PENDING
+  PROCESSED
+  UNMATCHED // colaborador não identificado
+  IGNORED
+  ERROR
+}
+
+enum TimeRecordOrigin {
+  DEVICE
+  IMPORT
+  MANUAL // inclusão administrativa (sempre vinculada a um ajuste)
+  DEMO
+}
+
+enum AttendanceStatus {
+  NORMAL
+  LATE
+  ABSENT
+  INCOMPLETE
+  EARLY_LEAVE
+  OVERTIME
+  PENDING_REVIEW
+  DAY_OFF
+  HOLIDAY
+}
+
+enum AdjustmentType {
+  ADD_PUNCH // inclusão de marcação faltante
+  DISREGARD_PUNCH // desconsiderar marcação (sem apagar)
+  ALLOWANCE // abono de minutos
+}
+
+enum ReviewStatus {
+  PENDING
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum AbsenceType {
+  JUSTIFIED_ABSENCE
+  UNJUSTIFIED_ABSENCE
+  LATE
+  EARLY_LEAVE
+  PARTIAL_ABSENCE
+  MEDICAL_CERTIFICATE
+  AUTHORIZED_DAY_OFF
+  INCOMPLETE_RECORD
+  OTHER
+}
+
+enum OccurrenceOrigin {
+  SYSTEM // detectada pelo motor de cálculo
+  MANUAL // registrada por usuário
+}
+
+enum OvertimeDestination {
+  UNDEFINED
+  PAYROLL
+  TIME_BANK
+}
+
+enum TimeBankTxType {
+  CREDIT
+  DEBIT
+  COMPENSATION
+  ADJUSTMENT
+  EXPIRATION
+  REVERSAL
+}
+
+enum TimeBankTxOrigin {
+  OVERTIME
+  ATTENDANCE
+  MANUAL
+  IMPORT
+}
+
+enum HolidayType {
+  NATIONAL
+  STATE
+  MUNICIPAL
+  COMPANY
+}
+
+enum ImportFileType {
+  CSV
+  TXT
+  XLSX
+}
+
+enum ImportStatus {
+  UPLOADED
+  MAPPED
+  VALIDATED
+  CONFIRMED
+  FAILED
+  CANCELLED
+}
+
+enum ImportItemStatus {
+  PENDING
+  VALID
+  DUPLICATE
+  ERROR
+  IMPORTED
+  IGNORED
+}
+
+enum NotificationSeverity {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+// -----------------------------------------------------------------------------
+// Empresa, usuários e controle de acesso
+// -----------------------------------------------------------------------------
+
+model Company {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(160)
+  legalName String?  @map("legal_name") @db.VarChar(200)
+  cnpj      String?  @db.VarChar(14)
+  timezone  String   @default("America/Manaus") @db.VarChar(64)
+  active    Boolean  @default(true)
+  isDemo    Boolean  @default(false) @map("is_demo")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  roles                 Role[]
+  users                 User[]
+  departments           Department[]
+  positions             Position[]
+  employees             Employee[]
+  workSchedules         WorkSchedule[]
+  scheduleAssignments   ScheduleAssignment[]
+  devices               Device[]
+  deviceEvents          DeviceEvent[]
+  timeRecords           TimeRecord[]
+  attendanceDays        AttendanceDay[]
+  attendanceAdjustments AttendanceAdjustment[]
+  absences              Absence[]
+  overtimeEntries       OvertimeEntry[]
+  timeBankTransactions  TimeBankTransaction[]
+  holidays              Holiday[]
+  imports               Import[]
+  notifications         Notification[]
+  auditLogs             AuditLog[]
+  settings              SystemSetting[]
+
+  @@unique([cnpj])
+  @@map("companies")
+}
+
+model Permission {
+  id          String @id @default(uuid()) @db.Uuid
+  code        String @unique @db.VarChar(80) // ex.: employees.write
+  module      String @db.VarChar(40)
+  description String @db.VarChar(200)
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @map("company_id") @db.Uuid
+  code        String   @db.VarChar(40) // ADMIN | RH
+  name        String   @db.VarChar(80)
+  description String?  @db.VarChar(200)
+  isSystem    Boolean  @default(true) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  permissions RolePermission[]
+  users       User[]
+
+  @@unique([companyId, code])
+  @@map("roles")
+}
+
+model RolePermission {
+  roleId       String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id                 String     @id @default(uuid()) @db.Uuid
+  companyId          String     @map("company_id") @db.Uuid
+  roleId             String     @map("role_id") @db.Uuid
+  name               String     @db.VarChar(160)
+  email              String     @unique @db.VarChar(200) // armazenado em minúsculas
+  passwordHash       String     @map("password_hash") @db.VarChar(255)
+  status             UserStatus @default(ACTIVE)
+  mustChangePassword Boolean    @default(false) @map("must_change_password")
+  failedLoginCount   Int        @default(0) @map("failed_login_count")
+  lockedUntil        DateTime?  @map("locked_until") @db.Timestamptz(3)
+  lastLoginAt        DateTime?  @map("last_login_at") @db.Timestamptz(3)
+  passwordChangedAt  DateTime?  @map("password_changed_at") @db.Timestamptz(3)
+  createdAt          DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deactivatedAt      DateTime?  @map("deactivated_at") @db.Timestamptz(3)
+
+  company             Company              @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  role                Role                 @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  loginAttempts       LoginAttempt[]
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+
+  @@index([companyId, status])
+  @@map("users")
+}
+
+model Session {
+  id                 String    @id @default(uuid()) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  refreshTokenHash   String    @unique @map("refresh_token_hash") @db.VarChar(64) // SHA-256 hex
+  previousTokenHash  String?   @unique @map("previous_token_hash") @db.VarChar(64) // detecção de reuso
+  rotatedAt          DateTime? @map("rotated_at") @db.Timestamptz(3)
+  retiredTokenHashes String[]  @default([]) @map("retired_token_hashes") // tokens já substituídos (detecção de reuso)
+  userAgent          String?   @map("user_agent") @db.VarChar(400)
+  ipAddress          String?   @map("ip_address") @db.VarChar(64)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt         DateTime  @default(now()) @map("last_used_at") @db.Timestamptz(3)
+  expiresAt          DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt          DateTime? @map("revoked_at") @db.Timestamptz(3)
+  revokedReason      String?   @map("revoked_reason") @db.VarChar(60)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  tokenHash   String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt      DateTime? @map("used_at") @db.Timestamptz(3)
+  requestedIp String?   @map("requested_ip") @db.VarChar(64)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @db.VarChar(200)
+  userId    String?  @map("user_id") @db.Uuid
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+  userAgent String?  @map("user_agent") @db.VarChar(400)
+  success   Boolean
+  reason    String?  @db.VarChar(60)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([email, createdAt])
+  @@index([ipAddress, createdAt])
+  @@map("login_attempts")
+}
+
+// -----------------------------------------------------------------------------
+// Cadastros de colaboradores
+// -----------------------------------------------------------------------------
+
+model Department {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @map("company_id") @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(250)
+  isSystem    Boolean  @default(false) @map("is_system")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company   Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employees Employee[]
+
+  @@unique([companyId, name])
+  @@map("departments")
+}
+
+model Position {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @map("company_id") @db.Uuid
+  name      String   @db.VarChar(100)
+  isSystem  Boolean  @default(false) @map("is_system")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company   Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employees Employee[]
+
+  @@unique([companyId, name])
+  @@map("positions")
+}
+
+model Employee {
+  id                  String         @id @default(uuid()) @db.Uuid
+  companyId           String         @map("company_id") @db.Uuid
+  fullName            String         @map("full_name") @db.VarChar(160)
+  cpf                 String         @db.VarChar(11) // somente dígitos
+  registration        String         @db.VarChar(30) // matrícula
+  email               String?        @db.VarChar(200)
+  phone               String?        @db.VarChar(20)
+  positionId          String         @map("position_id") @db.Uuid
+  departmentId        String         @map("department_id") @db.Uuid
+  admissionDate       DateTime       @map("admission_date") @db.Date
+  terminationDate     DateTime?      @map("termination_date") @db.Date
+  status              EmployeeStatus @default(ACTIVE)
+  externalDeviceId    String?        @map("external_device_id") @db.VarChar(64) // employeeNo no Hikvision
+  administrativeNotes String?        @map("administrative_notes") @db.Text
+  isDemo              Boolean        @default(false) @map("is_demo")
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deactivatedAt       DateTime?      @map("deactivated_at") @db.Timestamptz(3)
+
+  company               Company                @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  position              Position               @relation(fields: [positionId], references: [id], onDelete: Restrict)
+  department            Department             @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  scheduleAssignments   ScheduleAssignment[]
+  deviceEvents          DeviceEvent[]
+  timeRecords           TimeRecord[]
+  attendanceDays        AttendanceDay[]
+  attendanceAdjustments AttendanceAdjustment[]
+  absences              Absence[]
+  overtimeEntries       OvertimeEntry[]
+  timeBankTransactions  TimeBankTransaction[]
+  importItems           ImportItem[]
+
+  @@unique([companyId, cpf])
+  @@unique([companyId, registration])
+  @@unique([companyId, externalDeviceId])
+  @@index([companyId, status])
+  @@index([companyId, departmentId])
+  @@index([companyId, fullName])
+  @@map("employees")
+}
+
+// -----------------------------------------------------------------------------
+// Jornadas de trabalho (com versionamento e vigência)
+// -----------------------------------------------------------------------------
+
+model WorkSchedule {
+  id          String       @id @default(uuid()) @db.Uuid
+  companyId   String       @map("company_id") @db.Uuid
+  name        String       @db.VarChar(100)
+  description String?      @db.VarChar(250)
+  type        ScheduleType @default(FIXED)
+  active      Boolean      @default(true)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company     Company               @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  versions    WorkScheduleVersion[]
+  assignments ScheduleAssignment[]
+
+  @@unique([companyId, name])
+  @@map("work_schedules")
+}
+
+/// Cada alteração de regra gera uma nova versão com data de vigência.
+model WorkScheduleVersion {
+  id                     String         @id @default(uuid()) @db.Uuid
+  scheduleId             String         @map("schedule_id") @db.Uuid
+  version                Int
+  effectiveFrom          DateTime       @map("effective_from") @db.Date
+  effectiveTo            DateTime?      @map("effective_to") @db.Date
+  weeklyMinutes          Int            @map("weekly_minutes")
+  toleranceEntryMinutes  Int            @default(0) @map("tolerance_entry_minutes") // por marcação de entrada
+  toleranceExitMinutes   Int            @default(0) @map("tolerance_exit_minutes")
+  dailyToleranceMinutes  Int            @default(0) @map("daily_tolerance_minutes") // limite diário de variação desconsiderada
+  minBreakMinutes        Int            @default(0) @map("min_break_minutes")
+  nightStartMinute       Int            @default(1320) @map("night_start_minute") // 22:00
+  nightEndMinute         Int            @default(300) @map("night_end_minute") // 05:00
+  reducedNightHour       Boolean        @default(false) @map("reduced_night_hour")
+  overtimePolicy         OvertimePolicy @default(MANUAL) @map("overtime_policy")
+  timeBankEnabled        Boolean        @default(false) @map("time_bank_enabled")
+  timeBankExpirationDays Int?           @map("time_bank_expiration_days")
+  legalInstrument        String?        @map("legal_instrument") @db.VarChar(200) // ex.: acordo individual, CCT
+  cycleLengthDays        Int?           @map("cycle_length_days") // para escalas (ROTATION)
+  cycleAnchorDate        DateTime?      @map("cycle_anchor_date") @db.Date
+  changeReason           String?        @map("change_reason") @db.VarChar(300)
+  createdById            String?        @map("created_by_id") @db.Uuid
+  createdAt              DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  schedule       WorkSchedule    @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+  days           ScheduleDay[]
+  attendanceDays AttendanceDay[]
+
+  @@unique([scheduleId, version])
+  @@index([scheduleId, effectiveFrom])
+  @@map("work_schedule_versions")
+}
+
+/// dayIndex: 0=domingo…6=sábado (FIXED/FLEXIBLE) ou posição no ciclo (ROTATION).
+/// Horários em minutos desde 00:00. end < start indica virada de dia.
+model ScheduleDay {
+  id               String  @id @default(uuid()) @db.Uuid
+  versionId        String  @map("version_id") @db.Uuid
+  dayIndex         Int     @map("day_index")
+  isWorkday        Boolean @default(true) @map("is_workday")
+  startMinute      Int?    @map("start_minute")
+  endMinute        Int?    @map("end_minute")
+  breakStartMinute Int?    @map("break_start_minute")
+  breakEndMinute   Int?    @map("break_end_minute")
+  expectedMinutes  Int     @default(0) @map("expected_minutes")
+
+  version WorkScheduleVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, dayIndex])
+  @@map("schedule_days")
+}
+
+model ScheduleAssignment {
+  id            String    @id @default(uuid()) @db.Uuid
+  companyId     String    @map("company_id") @db.Uuid
+  employeeId    String    @map("employee_id") @db.Uuid
+  scheduleId    String    @map("schedule_id") @db.Uuid
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  reason        String?   @db.VarChar(300)
+  createdById   String?   @map("created_by_id") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company  Company      @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee Employee     @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  schedule WorkSchedule @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId, effectiveFrom])
+  @@index([companyId, scheduleId])
+  @@map("schedule_assignments")
+}
+
+// -----------------------------------------------------------------------------
+// Equipamentos e eventos brutos
+// -----------------------------------------------------------------------------
+
+model Device {
+  id                   String          @id @default(uuid()) @db.Uuid
+  companyId            String          @map("company_id") @db.Uuid
+  name                 String          @db.VarChar(100)
+  manufacturer         String          @default("Hikvision") @db.VarChar(60)
+  model                String?         @db.VarChar(80) // ainda não identificado
+  serialNumber         String?         @map("serial_number") @db.VarChar(80)
+  connector            DeviceConnector @default(MANUAL_IMPORT)
+  host                 String?         @db.VarChar(255)
+  port                 Int?
+  useHttps             Boolean         @default(true) @map("use_https")
+  username             String?         @db.VarChar(100)
+  credentialsEncrypted String?         @map("credentials_encrypted") @db.Text // AES-256-GCM, nunca exposto
+  timezone             String?         @db.VarChar(64)
+  status               DeviceStatus    @default(NOT_CONFIGURED)
+  lastCommunicationAt  DateTime?       @map("last_communication_at") @db.Timestamptz(3)
+  lastSyncAt           DateTime?       @map("last_sync_at") @db.Timestamptz(3)
+  syncCursor           String?         @map("sync_cursor") @db.VarChar(200) // sincronização incremental
+  lastError            String?         @map("last_error") @db.Text
+  active               Boolean         @default(true)
+  isDemo               Boolean         @default(false) @map("is_demo")
+  createdAt            DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt            DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company  Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  events   DeviceEvent[]
+  syncLogs DeviceSyncLog[]
+  imports  Import[]
+
+  @@index([companyId, active])
+  @@map("devices")
+}
+
+model DeviceSyncLog {
+  id            String     @id @default(uuid()) @db.Uuid
+  deviceId      String     @map("device_id") @db.Uuid
+  startedAt     DateTime   @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt    DateTime?  @map("finished_at") @db.Timestamptz(3)
+  status        SyncStatus @default(RUNNING)
+  received      Int        @default(0)
+  inserted      Int        @default(0)
+  duplicates    Int        @default(0)
+  failed        Int        @default(0)
+  message       String?    @db.Text
+  triggeredById String?    @map("triggered_by_id") @db.Uuid
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, startedAt])
+  @@map("device_sync_logs")
+}
+
+/// Evento original recebido (equipamento ou importação). Imutável nos campos de origem.
+model DeviceEvent {
+  id                 String                @id @default(uuid()) @db.Uuid
+  companyId          String                @map("company_id") @db.Uuid
+  deviceId           String?               @map("device_id") @db.Uuid
+  importId           String?               @map("import_id") @db.Uuid
+  source             EventSource
+  externalEventId    String?               @map("external_event_id") @db.VarChar(120) // serialNo / NSR
+  externalEmployeeId String?               @map("external_employee_id") @db.VarChar(64)
+  employeeId         String?               @map("employee_id") @db.Uuid
+  eventTime          DateTime              @map("event_time") @db.Timestamptz(3)
+  dedupKey           String                @map("dedup_key") @db.VarChar(200)
+  rawPayload         Json                  @map("raw_payload")
+  receivedAt         DateTime              @default(now()) @map("received_at") @db.Timestamptz(3)
+  processingStatus   EventProcessingStatus @default(PENDING) @map("processing_status")
+  processingError    String?               @map("processing_error") @db.Text
+  processedAt        DateTime?             @map("processed_at") @db.Timestamptz(3)
+
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  device     Device?     @relation(fields: [deviceId], references: [id], onDelete: Restrict)
+  import     Import?     @relation(fields: [importId], references: [id], onDelete: Restrict)
+  employee   Employee?   @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  timeRecord TimeRecord?
+
+  @@unique([companyId, dedupKey])
+  @@index([deviceId, eventTime])
+  @@index([employeeId, eventTime])
+  @@index([companyId, processingStatus])
+  @@index([companyId, source])
+  @@map("device_events")
+}
+
+/// Marcação de ponto normalizada. Registros de equipamento/importação não são alterados.
+model TimeRecord {
+  id            String           @id @default(uuid()) @db.Uuid
+  companyId     String           @map("company_id") @db.Uuid
+  employeeId    String           @map("employee_id") @db.Uuid
+  deviceEventId String?          @unique @map("device_event_id") @db.Uuid
+  recordedAt    DateTime         @map("recorded_at") @db.Timestamptz(3)
+  referenceDate DateTime         @map("reference_date") @db.Date // dia de apuração (considera virada de dia)
+  origin        TimeRecordOrigin
+  nsr           String?          @db.VarChar(30)
+  createdById   String?          @map("created_by_id") @db.Uuid
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company     Company                @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee    Employee               @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  deviceEvent DeviceEvent?           @relation(fields: [deviceEventId], references: [id], onDelete: Restrict)
+  adjustments AttendanceAdjustment[]
+
+  @@index([employeeId, recordedAt])
+  @@index([companyId, referenceDate])
+  @@index([companyId, origin])
+  @@map("time_records")
+}
+
+// -----------------------------------------------------------------------------
+// Apuração diária, ajustes, ocorrências
+// -----------------------------------------------------------------------------
+
+model AttendanceDay {
+  id                String           @id @default(uuid()) @db.Uuid
+  companyId         String           @map("company_id") @db.Uuid
+  employeeId        String           @map("employee_id") @db.Uuid
+  date              DateTime         @db.Date
+  scheduleVersionId String?          @map("schedule_version_id") @db.Uuid
+  expectedMinutes   Int              @default(0) @map("expected_minutes")
+  workedMinutes     Int              @default(0) @map("worked_minutes")
+  breakMinutes      Int              @default(0) @map("break_minutes")
+  lateMinutes       Int              @default(0) @map("late_minutes")
+  earlyLeaveMinutes Int              @default(0) @map("early_leave_minutes")
+  overtimeMinutes   Int              @default(0) @map("overtime_minutes")
+  nightMinutes      Int              @default(0) @map("night_minutes")
+  allowanceMinutes  Int              @default(0) @map("allowance_minutes")
+  balanceMinutes    Int              @default(0) @map("balance_minutes")
+  status            AttendanceStatus
+  flags             String[]         @default([])
+  punches           Json             @default("[]") // instantâneo das marcações consideradas
+  calculatedAt      DateTime         @default(now()) @map("calculated_at") @db.Timestamptz(3)
+  engineVersion     String           @default("1") @map("engine_version") @db.VarChar(20)
+
+  company         Company               @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee        Employee              @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  scheduleVersion WorkScheduleVersion?  @relation(fields: [scheduleVersionId], references: [id], onDelete: Restrict)
+  absences        Absence[]
+  overtimeEntries OvertimeEntry[]
+  timeBankTxs     TimeBankTransaction[]
+
+  @@unique([employeeId, date])
+  @@index([companyId, date])
+  @@index([companyId, status])
+  @@map("attendance_days")
+}
+
+/// Correção administrativa: registrada separadamente, com justificativa e responsável.
+model AttendanceAdjustment {
+  id           String         @id @default(uuid()) @db.Uuid
+  companyId    String         @map("company_id") @db.Uuid
+  employeeId   String         @map("employee_id") @db.Uuid
+  date         DateTime       @db.Date
+  type         AdjustmentType
+  timeRecordId String?        @map("time_record_id") @db.Uuid // marcação afetada/criada
+  punchTime    DateTime?      @map("punch_time") @db.Timestamptz(3)
+  minutes      Int?
+  reason       String         @db.VarChar(500)
+  status       ReviewStatus   @default(APPROVED)
+  createdById  String         @map("created_by_id") @db.Uuid
+  reviewedById String?        @map("reviewed_by_id") @db.Uuid
+  reviewedAt   DateTime?      @map("reviewed_at") @db.Timestamptz(3)
+  revokedAt    DateTime?      @map("revoked_at") @db.Timestamptz(3)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee   Employee    @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  timeRecord TimeRecord? @relation(fields: [timeRecordId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId, date])
+  @@index([companyId, status])
+  @@map("attendance_adjustments")
+}
+
+model Absence {
+  id              String           @id @default(uuid()) @db.Uuid
+  companyId       String           @map("company_id") @db.Uuid
+  employeeId      String           @map("employee_id") @db.Uuid
+  attendanceDayId String?          @map("attendance_day_id") @db.Uuid
+  type            AbsenceType
+  origin          OccurrenceOrigin @default(MANUAL)
+  startDate       DateTime         @map("start_date") @db.Date
+  endDate         DateTime         @map("end_date") @db.Date
+  minutes         Int?
+  description     String?          @db.Text
+  status          ReviewStatus     @default(PENDING)
+  createdById     String?          @map("created_by_id") @db.Uuid
+  reviewedById    String?          @map("reviewed_by_id") @db.Uuid
+  reviewedAt      DateTime?        @map("reviewed_at") @db.Timestamptz(3)
+  reviewNotes     String?          @map("review_notes") @db.Text
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company        Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee       Employee        @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  attendanceDay  AttendanceDay?  @relation(fields: [attendanceDayId], references: [id], onDelete: SetNull)
+  justifications Justification[]
+
+  @@index([companyId, status])
+  @@index([employeeId, startDate])
+  @@index([companyId, type])
+  @@map("absences")
+}
+
+model Justification {
+  id               String   @id @default(uuid()) @db.Uuid
+  absenceId        String   @map("absence_id") @db.Uuid
+  text             String   @db.Text
+  attachmentName   String?  @map("attachment_name") @db.VarChar(255)
+  attachmentPath   String?  @map("attachment_path") @db.VarChar(500) // fora da área pública
+  attachmentMime   String?  @map("attachment_mime") @db.VarChar(100)
+  attachmentSize   Int?     @map("attachment_size")
+  attachmentSha256 String?  @map("attachment_sha256") @db.VarChar(64)
+  createdById      String   @map("created_by_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  absence Absence @relation(fields: [absenceId], references: [id], onDelete: Cascade)
+
+  @@index([absenceId])
+  @@map("justifications")
+}
+
+// -----------------------------------------------------------------------------
+// Horas extras e banco de horas
+// -----------------------------------------------------------------------------
+
+model OvertimeEntry {
+  id              String              @id @default(uuid()) @db.Uuid
+  companyId       String              @map("company_id") @db.Uuid
+  employeeId      String              @map("employee_id") @db.Uuid
+  attendanceDayId String?             @map("attendance_day_id") @db.Uuid
+  date            DateTime            @db.Date
+  minutes         Int
+  nightMinutes    Int                 @default(0) @map("night_minutes")
+  ratePercent     Int?                @map("rate_percent") // adicional conforme instrumento aplicável
+  destination     OvertimeDestination @default(UNDEFINED)
+  status          ReviewStatus        @default(PENDING)
+  reviewedById    String?             @map("reviewed_by_id") @db.Uuid
+  reviewedAt      DateTime?           @map("reviewed_at") @db.Timestamptz(3)
+  notes           String?             @db.Text
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company       Company               @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee      Employee              @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  attendanceDay AttendanceDay?        @relation(fields: [attendanceDayId], references: [id], onDelete: SetNull)
+  timeBankTxs   TimeBankTransaction[]
+
+  @@unique([employeeId, date])
+  @@index([companyId, status])
+  @@map("overtime_entries")
+}
+
+/// Movimentação do banco de horas (somente inserção; estornos geram nova linha).
+model TimeBankTransaction {
+  id              String           @id @default(uuid()) @db.Uuid
+  companyId       String           @map("company_id") @db.Uuid
+  employeeId      String           @map("employee_id") @db.Uuid
+  date            DateTime         @db.Date
+  minutes         Int // positivo = crédito, negativo = débito
+  type            TimeBankTxType
+  origin          TimeBankTxOrigin
+  description     String           @db.VarChar(500)
+  attendanceDayId String?          @map("attendance_day_id") @db.Uuid
+  overtimeEntryId String?          @map("overtime_entry_id") @db.Uuid
+  reversesId      String?          @unique @map("reverses_id") @db.Uuid
+  createdById     String?          @map("created_by_id") @db.Uuid
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company       Company              @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  employee      Employee             @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  attendanceDay AttendanceDay?       @relation(fields: [attendanceDayId], references: [id], onDelete: SetNull)
+  overtimeEntry OvertimeEntry?       @relation(fields: [overtimeEntryId], references: [id], onDelete: SetNull)
+  reverses      TimeBankTransaction? @relation("Reversal", fields: [reversesId], references: [id], onDelete: Restrict)
+  reversedBy    TimeBankTransaction? @relation("Reversal")
+
+  @@index([employeeId, date])
+  @@index([companyId, date])
+  @@map("time_bank_transactions")
+}
+
+model Holiday {
+  id        String      @id @default(uuid()) @db.Uuid
+  companyId String      @map("company_id") @db.Uuid
+  date      DateTime    @db.Date
+  name      String      @db.VarChar(120)
+  type      HolidayType @default(NATIONAL)
+  recurring Boolean     @default(false) // repete todo ano (dia/mês)
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  @@unique([companyId, date, name])
+  @@index([companyId, date])
+  @@map("holidays")
+}
+
+// -----------------------------------------------------------------------------
+// Importações
+// -----------------------------------------------------------------------------
+
+model Import {
+  id            String         @id @default(uuid()) @db.Uuid
+  companyId     String         @map("company_id") @db.Uuid
+  deviceId      String?        @map("device_id") @db.Uuid
+  fileName      String         @map("file_name") @db.VarChar(255)
+  fileType      ImportFileType @map("file_type")
+  fileSha256    String         @map("file_sha256") @db.VarChar(64)
+  status        ImportStatus   @default(UPLOADED)
+  columnMapping Json?          @map("column_mapping")
+  totalRows     Int            @default(0) @map("total_rows")
+  importedRows  Int            @default(0) @map("imported_rows")
+  ignoredRows   Int            @default(0) @map("ignored_rows")
+  errorRows     Int            @default(0) @map("error_rows")
+  createdById   String         @map("created_by_id") @db.Uuid
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  confirmedAt   DateTime?      @map("confirmed_at") @db.Timestamptz(3)
+
+  company Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  device  Device?       @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  items   ImportItem[]
+  events  DeviceEvent[]
+
+  @@index([companyId, createdAt])
+  @@map("imports")
+}
+
+model ImportItem {
+  id         String           @id @default(uuid()) @db.Uuid
+  importId   String           @map("import_id") @db.Uuid
+  rowNumber  Int              @map("row_number")
+  rawData    Json             @map("raw_data")
+  employeeId String?          @map("employee_id") @db.Uuid
+  eventTime  DateTime?        @map("event_time") @db.Timestamptz(3)
+  status     ImportItemStatus @default(PENDING)
+  errors     String[]         @default([])
+
+  import   Import    @relation(fields: [importId], references: [id], onDelete: Cascade)
+  employee Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@unique([importId, rowNumber])
+  @@index([importId, status])
+  @@map("import_items")
+}
+
+// -----------------------------------------------------------------------------
+// Notificações, auditoria e configurações
+// -----------------------------------------------------------------------------
+
+model Notification {
+  id        String               @id @default(uuid()) @db.Uuid
+  companyId String               @map("company_id") @db.Uuid
+  userId    String?              @map("user_id") @db.Uuid // nulo = todos os usuários da empresa
+  type      String               @db.VarChar(60)
+  severity  NotificationSeverity @default(INFO)
+  title     String               @db.VarChar(160)
+  message   String               @db.VarChar(1000)
+  link      String?              @db.VarChar(300)
+  readAt    DateTime?            @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, userId, readAt])
+  @@map("notifications")
+}
+
+/// Trilha de auditoria — somente inserção (trigger bloqueia UPDATE/DELETE).
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  companyId     String?  @map("company_id") @db.Uuid
+  userId        String?  @map("user_id") @db.Uuid
+  action        String   @db.VarChar(60) // LOGIN, LOGOUT, CREATE, UPDATE, DEACTIVATE…
+  entity        String   @db.VarChar(60)
+  entityId      String?  @map("entity_id") @db.VarChar(64)
+  before        Json?
+  after         Json?
+  justification String?  @db.Text
+  ipAddress     String?  @map("ip_address") @db.VarChar(64)
+  userAgent     String?  @map("user_agent") @db.VarChar(400)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([companyId, createdAt])
+  @@index([companyId, entity, entityId])
+  @@index([companyId, action])
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @map("company_id") @db.Uuid
+  key         String   @db.VarChar(80)
+  value       Json
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  @@unique([companyId, key])
+  @@map("system_settings")
+}

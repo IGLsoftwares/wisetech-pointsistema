@@ -1,0 +1,19 @@
+# Demonstração local: dados FICTÍCIOS (seed) e captura de e-mails pelo Mailpit.
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+#   Aplicação: https://localhost (certificado local do Caddy)
+#   E-mails de recuperação de senha: http://localhost:8025
+services:
+  api:
+    environment:
+      RUN_DEMO_SEED: 'true'
+      SEED_ALLOW_PRODUCTION: 'true'
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SECURE: 'false'
+      SWAGGER_ENABLED: 'true'
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - '8025:8025'
+    networks: [internal]
