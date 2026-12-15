@@ -5,6 +5,7 @@
 import type { Prisma, PrismaClient } from '../../generated/prisma/client';
 import { addDays, daysBetween, eachDay, isoDate, todayIn, weekday } from '../../common/time/tz';
 import { calculateDay, ENGINE_VERSION, referenceDateFor } from './engine/calculator';
+import { syncDerived } from './derived';
 import type { DayResult, PlannedDay, ScheduleRules } from './engine/types';
 
 type Db = PrismaClient | Prisma.TransactionClient;
@@ -161,6 +162,7 @@ export async function recalculateRange(
         update: data,
       });
     }
+    await syncDerived(db, companyId, e.id, days);
     result.set(e.id, days);
   }
   return result;

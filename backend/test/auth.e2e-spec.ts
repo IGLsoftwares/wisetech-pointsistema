@@ -143,8 +143,9 @@ describe('Autenticação (e2e)', () => {
   });
 
   it('lista e encerra sessões do próprio usuário', async () => {
-    const a = await login(app, RH);
-    const b = await login(app, RH);
+    const u = await tempUser('sessions');
+    const a = await login(app, u);
+    const b = await login(app, u);
     const list = await http().get(`${API}/auth/sessions`).set('Authorization', `Bearer ${a.token}`).expect(200);
     expect(list.body.find((s: { current: boolean }) => s.current)).toBeDefined();
     await http().delete(`${API}/auth/sessions`).set('Authorization', `Bearer ${a.token}`).expect(200);
@@ -153,8 +154,9 @@ describe('Autenticação (e2e)', () => {
   });
 
   it('expira sessão por inatividade', async () => {
-    const { token } = await login(app, RH);
-    const s = await prisma.session.findFirstOrThrow({ where: { user: { email: RH.email }, revokedAt: null }, orderBy: { createdAt: 'desc' } });
+    const u = await tempUser('idle');
+    const { token } = await login(app, u);
+    const s = await prisma.session.findFirstOrThrow({ where: { user: { email: u.email }, revokedAt: null }, orderBy: { createdAt: 'desc' } });
     await prisma.session.update({ where: { id: s.id }, data: { lastUsedAt: new Date(Date.now() - 3 * 3_600_000) } });
     await http().get(`${API}/auth/me`).set('Authorization', `Bearer ${token}`).expect(401);
   });

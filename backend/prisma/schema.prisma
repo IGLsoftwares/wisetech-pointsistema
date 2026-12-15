@@ -121,6 +121,7 @@ enum ReviewStatus {
 }
 
 enum AbsenceType {
+  ABSENCE // falta detectada, aguardando classificação na análise
   JUSTIFIED_ABSENCE
   UNJUSTIFIED_ABSENCE
   LATE
@@ -749,6 +750,7 @@ model Justification {
   attachmentMime   String?  @map("attachment_mime") @db.VarChar(100)
   attachmentSize   Int?     @map("attachment_size")
   attachmentSha256 String?  @map("attachment_sha256") @db.VarChar(64)
+  attachmentData   Bytes?   @map("attachment_data") // armazenado no banco: acesso somente via API autorizada
   createdById      String   @map("created_by_id") @db.Uuid
   createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 

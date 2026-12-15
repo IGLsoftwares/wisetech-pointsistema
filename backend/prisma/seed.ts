@@ -315,9 +315,11 @@ async function main() {
   console.log(`✔ ${EMPLOYEES.length} colaboradores fictícios, ${SCHEDULES.length} jornadas, ${HOLIDAYS_2026.length} feriados`);
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exitCode = 1;
-  })
-  .finally(() => prisma.$disconnect());
+if (require.main === module) {
+  main()
+    .catch((e) => {
+      console.error(e);
+      process.exitCode = 1;
+    })
+    .finally(() => prisma.$disconnect());
+}

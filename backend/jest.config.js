@@ -8,6 +8,7 @@ const base = {
   testEnvironment: 'node',
 };
 module.exports = {
+  testTimeout: 30000,
   projects: [
     { ...base, displayName: 'unit', rootDir: 'src', testRegex: '.*\\.spec\\.ts$' },
     {

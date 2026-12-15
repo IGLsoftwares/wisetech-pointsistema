@@ -21,6 +21,11 @@ import { EmployeesModule } from './modules/employees/employees.module';
 import { SchedulesModule } from './modules/schedules/schedules.module';
 import { AttendanceModule } from './modules/attendance/attendance.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { OccurrencesModule } from './modules/occurrences/occurrences.module';
+import { TimeBankModule } from './modules/time-bank/time-bank.module';
+import { ReportsModule } from './modules/reports/reports.module';
+import { ImportsModule } from './modules/imports/imports.module';
+import { DevicesModule } from './modules/devices/devices.module';
 
 @Module({
   imports: [
@@ -66,6 +71,11 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     SchedulesModule,
     AttendanceModule,
     DashboardModule,
+    OccurrencesModule,
+    TimeBankModule,
+    ReportsModule,
+    ImportsModule,
+    DevicesModule,
     HealthModule,
   ],
   providers: [
