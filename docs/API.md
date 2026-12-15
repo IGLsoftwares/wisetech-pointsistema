@@ -55,3 +55,21 @@
 | `DUPLICATE`, `EMAIL_IN_USE` | Registro duplicado |
 | `SELF_CHANGE`, `LAST_ADMIN` | Proteções de gestão de usuários |
 | `IMMUTABLE` | Tentativa de alterar registro protegido |
+
+## Endpoints das Fases 2 a 7
+
+| Módulo | Rotas principais | Permissões |
+|---|---|---|
+| Cadastros | `GET/POST /departments`, `PATCH /departments/:id`, idem `/positions` | employees.read / employees.write |
+| Colaboradores | `GET/POST /employees`, `GET/PATCH /employees/:id`, `GET /employees/:id/summary`, `GET /employees/:id/history`, `POST /employees/:id/deactivate`, `/reactivate`, `/schedule` | employees.*, schedules.write |
+| Jornadas | `GET/POST /schedules`, `GET/PATCH /schedules/:id`, `POST /schedules/:id/versions` | schedules.* |
+| Controle de ponto | `GET /attendance/days`, `GET /attendance/month`, `GET /attendance/days/:employeeId/:date`, `POST /attendance/adjustments`, `POST /attendance/adjustments/:id/revoke`, `POST /attendance/recalculate` | attendance.* |
+| Dashboard | `GET /dashboard?from&to&departmentId` | dashboard.view |
+| Ocorrências | `GET/POST /occurrences`, `GET /occurrences/:id`, `POST /occurrences/:id/justifications` (multipart), `GET /occurrences/:id/justifications/:jid/attachment`, `POST /occurrences/:id/review` | absences.*, documents.read |
+| Banco de horas | `GET /overtime`, `POST /overtime/:id/review`, `GET /time-bank/balances`, `GET /time-bank/:employeeId/statement`, `POST /time-bank/transactions`, `POST /time-bank/transactions/:id/reverse` | timebank.* |
+| Relatórios | `GET /reports`, `GET /reports/:type/preview`, `GET /reports/:type/export?format=pdf\|xlsx\|csv` | reports.generate |
+| Importações | `GET /imports`, `GET /imports/:id`, `GET /imports/:id/items`, `POST /imports/upload`, `POST /imports/:id/validate`, `/confirm`, `/cancel` | imports.* |
+| Equipamentos | `GET/POST /devices`, `GET/PATCH /devices/:id`, `POST /devices/:id/test`, `/sync`, `/reprocess`, `/push-token`, `GET /devices/:id/events`, `/sync-logs`; `POST /device-push/:id/:token` (público, token do equipamento) | devices.* |
+| Configurações | `PUT /settings/labor-rules`, `GET/PUT /settings/retention`, `POST /settings/retention/purge` | settings.* |
+
+Novos códigos de erro: `INVALID_CPF`, `LABOR_RULES` (jornada fora dos parâmetros 5x2), `CLASSIFICATION_REQUIRED`, `TIME_BANK_NOT_ENABLED`, `SYNC_FAILED`, `SYNC_UNSUPPORTED`.

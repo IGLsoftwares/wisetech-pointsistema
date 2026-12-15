@@ -62,3 +62,13 @@ docker compose up -d --build
 - `docker compose ps` — todos os serviços devem estar `healthy`/`Up`.
 - `docker compose logs -f api` — logs JSON (cada requisição tem `x-request-id`).
 - Verificação de saúde: `/api/v1/health`.
+
+## Alternativa: Vercel + PostgreSQL gerenciado
+
+O repositório inclui `vercel.json` e `api/index.js`: o front-end é servido como site estático e a API NestJS roda como Vercel Function.
+
+1. Crie um PostgreSQL gerenciado (ex.: Supabase, região São Paulo). Use um **schema dedicado** (`?schema=wisetech` na `DATABASE_URL`), pois provedores como o Supabase expõem o schema `public` por API.
+2. Aplique as migrations a partir de uma máquina com acesso ao banco: `cd backend && DATABASE_URL=... npx prisma migrate deploy`.
+3. Crie a empresa e o administrador: `DATABASE_URL=... BOOTSTRAP_...=... npm run bootstrap` (ou `npm run seed` apenas para demonstração).
+4. Na Vercel, configure as variáveis: `NODE_ENV=production`, `DATABASE_URL` (com `?schema=wisetech`, de preferência via pooler), `DATABASE_POOL_MAX=3`, `JWT_ACCESS_SECRET`, `DATA_ENCRYPTION_KEY`, `APP_PUBLIC_URL` e `CORS_ORIGINS` (domínio da Vercel), `COOKIE_SECURE=true`, `TRUST_PROXY=true`, `MAIL_TRANSPORT=smtp` + `SMTP_*` (ou `disabled`), `SWAGGER_ENABLED=false`.
+5. Limitações nesse modelo: o limite de tentativas por IP é por instância (o bloqueio por conta, no banco, continua valendo); o equipamento deve enviar os eventos por **push HTTP** (ISAPI na rede local não é alcançável da nuvem).

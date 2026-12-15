@@ -26,6 +26,21 @@
 | Integridade dos registros | Eventos originais e marcações não podem ser alterados nem excluídos (triggers) |
 | Backup | `pg_dump` diário verificado com `pg_restore --list`, checksum SHA-256, retenção configurável |
 
+## Dependências
+
+`npm audit --omit=dev` revisado. Corrigidas via `overrides`: `unzipper` (Zip Slip), `uuid`. Remanescentes avaliadas:
+- `effect` (ReDoS) — usada apenas pela CLI do Prisma ao carregar configuração, fora do caminho de requisições.
+- `glob`/`minimatch` em `archiver` (dependência do `exceljs` para gerar XLSX) — padrões de arquivo internos, sem entrada do usuário.
+A leitura de XLSX enviado pelo usuário é feita inteiramente em memória (sem extração para disco).
+
+## Retenção de dados
+
+Configurações → Retenção (API `/settings/retention`): prazos para tentativas de login (padrão 365 dias) e sessões encerradas (90 dias), com limpeza manual auditada. Marcações, eventos originais, apurações, ocorrências, banco de horas e auditoria **não** são removidos automaticamente — o prazo legal de guarda deve ser definido com o jurídico.
+
+## Anexos
+
+Justificativas aceitam PDF, JPG e PNG até 5 MB; a assinatura binária do arquivo é conferida (não basta a extensão); o conteúdo fica no banco (não em pasta pública), com SHA-256; download apenas com a permissão `documents.read`, sempre auditado.
+
 ## LGPD e minimização de dados
 
 - O sistema armazena somente o necessário para a gestão da jornada: identificação (nome, CPF, matrícula), contato profissional, cargo, departamento e marcações.

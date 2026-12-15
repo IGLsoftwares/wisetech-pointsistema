@@ -4,7 +4,7 @@
 
 Controle de colaboradores, marcações, jornadas, frequência, atrasos, faltas, horas extras, banco de horas, relatórios, equipamentos (Hikvision), importações e auditoria. Cliente inicial: escritório de advocacia com 20 colaboradores.
 
-> **Situação: Fase 1 de 7 concluída** — estrutura, banco de dados completo, autenticação segura, gestão de usuários, auditoria, configurações e base do front-end. Veja [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+> **Situação: as 7 fases implementadas** — colaboradores, ponto, motor de cálculo, jornadas 5x2, ocorrências, banco de horas, relatórios, importações, integração Hikvision (estrutura), auditoria e segurança. A conexão com o equipamento real e a implantação dependem das pendências em [docs/PENDENCIAS.md](docs/PENDENCIAS.md). Veja [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Início rápido (Docker, dados fictícios)
 

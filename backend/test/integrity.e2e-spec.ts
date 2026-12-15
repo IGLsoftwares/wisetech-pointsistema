@@ -106,3 +106,20 @@ describe('Integridade e auditoria no banco (e2e)', () => {
     expect(r2.body.unread).toBe(0);
   });
 });
+
+describe('Retenção (e2e)', () => {
+  it('limpeza remove apenas dados operacionais vencidos e preserva auditoria e marcações', async () => {
+    const { createTestApp, login, ADMIN, API } = await import('./helpers');
+    const { app, prisma } = await createTestApp();
+    const token = (await login(app, ADMIN)).token;
+    const admin = await prisma.user.findUniqueOrThrow({ where: { email: ADMIN.email } });
+    await prisma.loginAttempt.create({ data: { email: ADMIN.email, userId: admin.id, success: false, createdAt: new Date('2020-01-01') } });
+    const audits = await prisma.auditLog.count();
+    const records = await prisma.timeRecord.count();
+    const r = await request(app.getHttpServer()).post(`${API}/settings/retention/purge`).set('Authorization', `Bearer ${token}`).expect(200);
+    expect(r.body.loginAttempts).toBeGreaterThanOrEqual(1);
+    expect(await prisma.timeRecord.count()).toBe(records);
+    expect(await prisma.auditLog.count()).toBe(audits + 1); // a própria limpeza é auditada
+    await app.close();
+  });
+});

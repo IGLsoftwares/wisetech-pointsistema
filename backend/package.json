@@ -2,7 +2,7 @@
   "name": "wisetech-point-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "WiseTech Point \u2014 API de controle de ponto eletr\u00f4nico (WiseTech)",
+  "description": "WiseTech Point — API de controle de ponto eletrônico (WiseTech)",
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
@@ -71,5 +71,10 @@
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "~5.9"
+  },
+  "overrides": {
+    "unzipper": "^0.12.3",
+    "uuid": "^11.1.1",
+    "glob": "^10.5.0"
   }
 }

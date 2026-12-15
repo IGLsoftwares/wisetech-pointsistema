@@ -32,6 +32,8 @@ Antes da implantação é preciso definir, com o jurídico do escritório:
 
 ## 3. Regras de jornada
 
+- **Escala 5x2 (fim da escala 6x1 — PEC 221/2019)**: implementada como parâmetro configurável (Configurações → Jornada de trabalho): padrão 40h semanais e 2 descansos a cada 7 dias; 42h disponível para o período de transição. As fontes consultadas divergem sobre datas de promulgação e de vigência das 40h — **confirmar no texto promulgado** antes de definir o limite em produção.
+
 - Instrumento coletivo aplicável (CCT/ACT) e acordos individuais de compensação/banco de horas.
 - Tolerâncias: o seed usa 5 min por marcação e 10 min diários como **parâmetros de demonstração**; os valores reais serão definidos pelo RH com base nas regras aplicáveis.
 - Política de horas extras: destino (pagamento × banco de horas) depende de acordo — o sistema não converte automaticamente.
@@ -52,3 +54,13 @@ Feriados de 2026 cadastrados no seed (nacionais, estaduais do Amazonas e municip
 - Domínio e servidor de hospedagem (on-premises no escritório ou nuvem).
 - Serviço de e-mail (SMTP) para recuperação de senha.
 - Destino da cópia externa dos backups.
+
+## 7. Hospedagem do banco na nuvem
+
+A criação do banco PostgreSQL no Supabase (organização WiseTech) foi recusada pelo provedor por **faturas em atraso** na organização. Após a regularização, o deploy na Vercel + Supabase pode ser concluído (ver IMPLANTACAO.md). Alternativa: PostgreSQL gerenciado de outro provedor ou o stack Docker em servidor próprio.
+
+## 8. Conector Hikvision
+
+- Códigos de evento considerados marcação (ISAPI, major 5): 0x01 cartão, 0x26 digital, 0x4B face — **confirmar com o modelo/firmware**.
+- Com a aplicação hospedada na nuvem, o equipamento não é alcançável por ISAPI na rede local: usar **push HTTP** (o equipamento envia os eventos) ou executar a API dentro da rede do escritório.
+- HikCentral OpenAPI e o SDK proprietário (ISUP) não estão implementados.

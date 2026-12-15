@@ -80,4 +80,45 @@ export class SettingsService {
     });
     return after;
   }
+
+  /** Política de retenção: valores padrão conservadores; dados legais de ponto e auditoria nunca são apagados aqui. */
+  async retention(actor: AuthUser) {
+    const s = await this.prisma.systemSetting.findUnique({ where: { companyId_key: { companyId: actor.companyId, key: RETENTION_KEY } } });
+    return { ...DEFAULT_RETENTION, ...((s?.value as object) ?? {}) } as typeof DEFAULT_RETENTION;
+  }
+
+  async updateRetention(actor: AuthUser, dto: { loginAttemptsDays?: number; revokedSessionsDays?: number; justification?: string }, ctx: RequestContext) {
+    const before = await this.retention(actor);
+    const { justification, ...changes } = dto;
+    const after = { ...before, ...changes };
+    await this.prisma.systemSetting.upsert({
+      where: { companyId_key: { companyId: actor.companyId, key: RETENTION_KEY } },
+      create: { companyId: actor.companyId, key: RETENTION_KEY, value: after, updatedById: actor.id },
+      update: { value: after, updatedById: actor.id },
+    });
+    await this.audit.record({ companyId: actor.companyId, userId: actor.id, action: AuditAction.SETTINGS_CHANGE, entity: 'retention', before, after, justification, context: ctx });
+    return after;
+  }
+
+  /** Remove somente dados operacionais vencidos (tentativas de login, sessões encerradas, tokens usados/expirados). */
+  async purge(actor: AuthUser, ctx: RequestContext) {
+    const r = await this.retention(actor);
+    const users = (await this.prisma.user.findMany({ where: { companyId: actor.companyId }, select: { id: true } })).map((u) => u.id);
+    const day = 86_400_000;
+    const [attempts, sessions, tokens] = await this.prisma.$transaction([
+      this.prisma.loginAttempt.deleteMany({ where: { userId: { in: users }, createdAt: { lt: new Date(Date.now() - r.loginAttemptsDays * day) } } }),
+      this.prisma.session.deleteMany({ where: { userId: { in: users }, OR: [{ revokedAt: { lt: new Date(Date.now() - r.revokedSessionsDays * day) } }, { expiresAt: { lt: new Date(Date.now() - r.revokedSessionsDays * day) } }] } }),
+      this.prisma.passwordResetToken.deleteMany({ where: { userId: { in: users }, OR: [{ usedAt: { not: null } }, { expiresAt: { lt: new Date() } }] } }),
+    ]);
+    const result = { loginAttempts: attempts.count, sessions: sessions.count, resetTokens: tokens.count };
+    await this.audit.record({ companyId: actor.companyId, userId: actor.id, action: 'RETENTION_PURGE', entity: 'retention', after: result, context: ctx });
+    return result;
+  }
 }
+
+export const RETENTION_KEY = 'retention.policy';
+export const DEFAULT_RETENTION = {
+  loginAttemptsDays: 365,
+  revokedSessionsDays: 90,
+  note: 'Marcações, eventos originais, apurações, ocorrências, banco de horas e auditoria NÃO são removidos automaticamente: o prazo de guarda deve ser definido com o jurídico (ver docs/PENDENCIAS.md).',
+};

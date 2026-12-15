@@ -7,12 +7,12 @@ Cada fase só é considerada concluída após: executar o projeto, verificar err
 | Fase | Escopo | Situação |
 |---|---|---|
 | **1** | Planejamento, estrutura, banco de dados e autenticação | ✅ **Concluída** (15/12/2026) |
-| 2 | Dashboard e colaboradores | ⏳ Próxima |
-| 3 | Jornadas e controle de ponto (motor de cálculo) | Planejada |
-| 4 | Faltas, atrasos e banco de horas | Planejada |
-| 5 | Relatórios e importações | Planejada |
-| 6 | Integração Hikvision (Device Integration Layer) | Planejada — depende de informações do equipamento |
-| 7 | Auditoria, segurança, conformidade e implantação | Planejada |
+| 2 | Dashboard e colaboradores | ✅ Concluída |
+| 3 | Jornadas (escala 5x2) e controle de ponto (motor de cálculo) | ✅ Concluída |
+| 4 | Faltas, atrasos e banco de horas | ✅ Concluída |
+| 5 | Relatórios e importações | ✅ Concluída |
+| 6 | Integração Hikvision (Device Integration Layer) | ✅ Estrutura concluída — conexão real depende de dados do equipamento |
+| 7 | Auditoria, segurança, conformidade e implantação | ✅ Concluída no código — implantação aguarda banco na nuvem e definições jurídicas |
 
 ## Fase 1 — entregue
 
@@ -62,28 +62,20 @@ Cada fase só é considerada concluída após: executar o projeto, verificar err
 - *Dashboard*: os indicadores, gráficos e atividades exigem colaboradores e marcações; serão entregues na Fase 2/3 conforme o plano. Nesta fase o dashboard mostra apenas dados reais (sessão, empresa, situação da API/banco/equipamento).
 - *Testes*: o `prisma migrate reset` é bloqueado pelo Prisma quando executado por agentes de IA; os testes usam `migrate deploy` + seed idempotente e dados únicos por execução (reexecutáveis, sem apagar dados).
 
-## Fase 2 — Dashboard e colaboradores (próxima)
+## Fases 2 a 7 — entregues
 
-- API `employees` (CRUD, pesquisa, filtros, desativação lógica, histórico via auditoria), validação de CPF com dígitos verificadores, departamentos e cargos personalizados.
-- Perfil individual do colaborador (dados, jornada vigente, abas preparadas para marcações/frequência/ocorrências/banco de horas).
-- Dashboard: endpoint agregador com filtros por período e departamento; cards de indicadores e gráficos (Recharts) calculados no back-end; atividades recentes (auditoria, importações); status do equipamento.
-- Seed de marcações de demonstração (claramente identificadas) para alimentar os indicadores.
+**Fase 2 — Dashboard e colaboradores**: dashboard com 10 indicadores calculados no servidor, 7 gráficos (frequência diária/semanal/mensal, atrasos, faltas, horas extras por colaborador, comparativo por departamento), atividades recentes e status do equipamento, com filtros de período e departamento. Colaboradores com CPF validado (dígitos verificadores), matrícula e ID Hikvision únicos, departamentos/cargos personalizados, desativação lógica, perfil individual com 7 abas.
 
-## Fase 3 — Jornadas e controle de ponto
+**Fase 3 — Jornadas e controle de ponto**: motor de cálculo independente (`attendance/engine`) em minutos — tolerâncias por marcação e diária, intervalo mínimo, virada de dia, período noturno e hora reduzida configurável, feriados (inclusive recorrentes), folgas, escalas cíclicas, duplicidade, marcação ausente, horário de verão. Jornadas versionadas com vigência e **parâmetros legais configuráveis da escala 5x2** (padrão: 40h semanais, 2 descansos a cada 7 dias; 42h disponível para o período de transição — PEC 221/2019). Controle de ponto diário/mensal, detalhes do dia com evento original e correções separadas (incluir, desconsiderar, abonar, revogar).
 
-- Módulo independente de cálculo (`attendance/engine`): funções puras em minutos; tolerâncias por marcação e diária; intervalo; virada de dia; jornada noturna (hora reduzida configurável); feriados; folgas; escalas; marcações incompletas/duplicadas.
-- Testes específicos: virada de dia, intervalo incompleto, marcação duplicada/ausente, feriado, folga, noturno, horário de verão (fuso configurável).
-- CRUD de jornadas com versionamento e vigência; vínculo colaborador ↔ jornada.
-- Controle de ponto: visão diária e mensal, detalhes do dia, correções administrativas separadas e auditadas.
+**Fase 4 — Faltas, atrasos e banco de horas**: ocorrências automáticas pendentes de análise (faltas entram como “a classificar”, nunca como injustificadas sem análise); justificativas com anexos (PDF/JPG/PNG, assinatura binária conferida, guardados no banco, download só com permissão e auditado); aprovação com classificação e abono. Horas extras com destinação após análise; banco de horas só quando a jornada tem banco habilitado; extrato com saldo acumulado; estorno por lançamento inverso (movimentações nunca são alteradas).
 
-## Fase 4 — Faltas, atrasos e banco de horas
-Ocorrências com fluxo de análise, anexos protegidos, extrato do banco de horas rastreável e sem conversão automática de horas extras.
+**Fase 5 — Relatórios e importações**: 11 relatórios (os 10 obrigatórios + comprovantes de marcação) em PDF, XLSX e CSV com pré-visualização, identidade WiseTech Point, filtros, data de geração e responsável; exportação auditada; proteção contra injeção de fórmulas em planilhas. Importação guiada CSV/TXT/XLSX: leitura, mapeamento sugerido, amostra, validação de colaborador/data/hora/admissão, duplicidade no arquivo e no banco, inconsistências por linha, confirmação apenas das válidas, histórico.
 
-## Fase 5 — Relatórios e importações
-10 relatórios (PDF, XLSX, CSV) com pré-visualização e identidade visual; importação guiada (CSV/TXT/XLSX) com mapeamento, validação, duplicidades e histórico.
+**Fase 6 — Integração Hikvision**: Device Integration Layer com interface comum; conector **ISAPI** real (Digest, paginação, sincronização incremental com sobreposição, filtro de eventos de marcação), **push HTTP** (endereço secreto por equipamento — funciona com hospedagem em nuvem), HikCentral (preparado, pendente), demonstração (identificado) e importação manual. Credenciais AES-256-GCM nunca devolvidas; status “Online” só com comunicação real; registro de cada sincronização; reprocessamento idempotente de eventos sem colaborador; minimização de dados (imagens/biometria descartadas).
 
-## Fase 6 — Integração Hikvision
-Device Integration Layer com interface comum; conectores ISAPI, Push SDK, HikCentral OpenAPI e importação manual; adaptador demonstrativo identificado; sincronização incremental idempotente; credenciais criptografadas (já preparado: `encryptSecret`/AES-256-GCM).
+**Fase 7 — Auditoria, segurança, conformidade e implantação**: política de retenção configurável com limpeza auditada de dados operacionais (sem tocar marcações, apurações e auditoria); revisão de dependências (vulnerabilidades corrigidas via `overrides`; remanescentes avaliadas em SEGURANCA.md); adaptação para Vercel (API serverless + schema dedicado no PostgreSQL); documentação atualizada.
 
-## Fase 7 — Auditoria, segurança, conformidade e implantação
-Revisão de segurança, política de retenção, LGPD, definição da natureza jurídica (programa de tratamento × REP-P), manual administrativo completo, guias finais de implantação.
+**Testes (todos passando)**: back-end 139 (unitários do motor, regras 5x2, conector ISAPI contra equipamento simulado, parsers; integração HTTP de todos os módulos, isolamento multiempresa e retenção); front-end 17; E2E no navegador 23 cenários.
+
+**Problemas encontrados e corrigidos nas fases 2–7**: migration gerada que removia o índice GIN de sessões (corrigida por nova migration); `pdfkit` 0.21 incompatível com CommonJS/Jest (fixado em 0.15); suítes de integração rodando em paralelo derrubavam sessões compartilhadas (execução sequencial + usuários temporários); saldo “-0” no abono total (corrigido no motor); seletores e dados de teste não reexecutáveis (corrigidos).
