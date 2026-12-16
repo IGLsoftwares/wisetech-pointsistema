@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FlaskConical } from 'lucide-react';
 import { Outlet } from 'react-router';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
@@ -17,8 +18,9 @@ export function AppLayout() {
       <Sidebar collapsed={collapsed} onToggleCollapsed={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
       <div className={cn('flex min-h-full flex-col transition-[padding] duration-200', collapsed ? 'lg:pl-[76px]' : 'lg:pl-64')}>
         {DEMO && (
-          <div role="note" className="border-b border-warning/30 bg-warning-soft px-4 py-2 text-center text-xs font-medium text-warning sm:text-sm">
-            Demonstração do WiseTech Point — todos os colaboradores e marcações são fictícios; alterações ficam apenas neste navegador.
+          <div role="note" className="flex items-center justify-center gap-2 border-b border-warning/30 bg-warning-soft px-4 py-2 text-xs text-fg sm:text-sm">
+            <FlaskConical className="size-4 shrink-0 text-warning" aria-hidden />
+            <span><strong className="font-semibold">Demonstração</strong><span className="text-muted"> — colaboradores e marcações fictícios; alterações ficam só neste navegador.</span></span>
           </div>
         )}
         <Header onOpenMobile={() => setMobileOpen(true)} />

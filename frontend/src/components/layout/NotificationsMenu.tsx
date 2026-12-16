@@ -41,7 +41,7 @@ export function NotificationsMenu() {
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <p className="text-sm font-semibold">Notificações</p>
             {unread > 0 && (
-              <button onClick={() => markAll.mutate()} className="flex items-center gap-1 text-xs text-primary hover:underline">
+              <button onClick={() => markAll.mutate()} className="flex items-center gap-1 text-xs text-muted hover:text-fg">
                 <CheckCheck className="size-3.5" /> Marcar todas como lidas
               </button>
             )}

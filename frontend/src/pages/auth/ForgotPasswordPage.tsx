@@ -42,7 +42,7 @@ export function ForgotPasswordPage() {
           <MailCheck className="mx-auto size-8 text-success" aria-hidden />
           <p className="mt-3 font-medium">Verifique seu e-mail</p>
           <p className="mt-1 text-sm text-muted">{sent}</p>
-          <Link to="/login" className="mt-5 inline-block text-sm text-primary hover:underline">
+          <Link to="/login" className="mt-5 inline-block text-sm link">
             Voltar ao login
           </Link>
         </div>

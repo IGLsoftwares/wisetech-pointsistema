@@ -30,7 +30,7 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
       <div className="flex items-center gap-2 lg:hidden">
         <LogoMark className="size-7" />
         <span className="text-sm font-semibold">
-          WiseTech <span className="text-primary">Point</span>
+          WiseTech <span className="font-medium text-muted">Point</span>
         </span>
       </div>
 
@@ -58,7 +58,7 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
         <Dropdown
           trigger={({ toggle: t, open }) => (
             <button onClick={t} aria-expanded={open} aria-label="Menu do perfil" className="flex items-center gap-2.5 rounded-lg p-1 pr-2 transition-colors hover:bg-elevated">
-              <span className="grid size-8 place-items-center rounded-full bg-primary-soft text-xs font-semibold text-primary">{initials(user?.name ?? '')}</span>
+              <span className="grid size-8 place-items-center rounded-full bg-primary-soft text-xs font-semibold text-fg">{initials(user?.name ?? '')}</span>
               <span className="hidden text-left leading-tight sm:block">
                 <span className="block max-w-40 truncate text-sm font-medium">{user?.name}</span>
                 <span className="block text-xs text-subtle">{user?.role.name}</span>

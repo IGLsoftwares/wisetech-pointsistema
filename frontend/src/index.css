@@ -1,13 +1,16 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 
 /* =============================================================================
    WiseTech Point — tokens de design
-   Tema escuro (padrão) e tema claro alternativo. As cores da identidade visual
+   Tipografia: 2 fontes — Inter (texto da interface) e Manrope (títulos e números).
+   Texto: 2 cores — fg (principal) e muted (secundário). Azul, verde, âmbar e
+   vermelho aparecem só em ícones, pontos de status, gráficos e fundos suaves.
+   Tema claro (padrão) e tema escuro alternativo. As cores da identidade visual
    são definidas aqui e consumidas pelos utilitários Tailwind (bg-card, text-muted…).
    ============================================================================= */
 
-:root,
 [data-theme='dark'] {
   --wtp-bg: #0b1120;
   --wtp-sidebar: #101827;
@@ -18,7 +21,7 @@
   --wtp-line-strong: rgb(148 163 184 / 0.22);
   --wtp-fg: #f8fafc;
   --wtp-muted: #94a3b8;
-  --wtp-subtle: #64748b;
+  --wtp-subtle: #94a3b8; /* texto: apenas fg + muted */
   --wtp-primary: #3b82f6;
   --wtp-primary-strong: #2563eb;
   --wtp-primary-soft: rgb(59 130 246 / 0.14);
@@ -33,8 +36,9 @@
   color-scheme: dark;
 }
 
+:root,
 [data-theme='light'] {
-  --wtp-bg: #f3f5f9;
+  --wtp-bg: #f8fafc;
   --wtp-sidebar: #ffffff;
   --wtp-card: #ffffff;
   --wtp-elevated: #f1f4f9;
@@ -43,7 +47,7 @@
   --wtp-line-strong: rgb(15 23 42 / 0.16);
   --wtp-fg: #0f172a;
   --wtp-muted: #5b6b82;
-  --wtp-subtle: #8494a9;
+  --wtp-subtle: #5b6b82; /* texto: apenas fg + muted */
   --wtp-primary: #2563eb;
   --wtp-primary-strong: #1d4ed8;
   --wtp-primary-soft: rgb(37 99 235 / 0.1);
@@ -60,6 +64,7 @@
 
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --color-bg: var(--wtp-bg);
   --color-sidebar: var(--wtp-sidebar);
   --color-card: var(--wtp-card);
@@ -109,6 +114,12 @@
     font-feature-settings: 'cv11', 'ss01';
     transition: background-color 200ms ease, color 200ms ease;
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
   ::selection {
     background: var(--wtp-primary-soft);
   }
@@ -124,6 +135,28 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Números de destaque (indicadores, totais) */
+@utility metric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Links de texto: mesma cor do texto, sublinhado em azul */
+@utility link {
+  color: var(--wtp-fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--wtp-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-color: var(--wtp-fg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

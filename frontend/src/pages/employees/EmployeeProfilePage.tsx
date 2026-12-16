@@ -48,7 +48,7 @@ export function EmployeeProfilePage() {
       <Link to="/colaboradores" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"><ArrowLeft className="size-4" />Colaboradores</Link>
       <Card className="mb-6 p-6">
         <div className="flex flex-wrap items-center gap-5">
-          <span className="grid size-16 place-items-center rounded-2xl bg-primary-soft text-xl font-semibold text-primary">{initials(e.fullName)}</span>
+          <span className="grid size-16 place-items-center rounded-2xl bg-primary-soft text-xl font-semibold text-fg">{initials(e.fullName)}</span>
           <div className="min-w-0 flex-1">
             <h1 className="text-xl font-semibold tracking-tight">{e.fullName}</h1>
             <p className="text-sm text-muted">Matrícula {e.registration} · {e.position.name} · {e.department.name}</p>

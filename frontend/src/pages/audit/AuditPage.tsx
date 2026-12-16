@@ -49,8 +49,8 @@ function Diff({ row }: { row: AuditLogItem }) {
             {keys.map((k) => (
               <tr key={k} className="align-top">
                 <td className="py-1 pr-4 font-medium">{k}</td>
-                <td className="py-1 pr-4 break-all text-danger/90">{show(before[k])}</td>
-                <td className="py-1 break-all text-success">{show(after[k])}</td>
+                <td className="py-1 pr-4 break-all text-muted line-through decoration-danger/60">{show(before[k])}</td>
+                <td className="py-1 break-all text-fg">{show(after[k])}</td>
               </tr>
             ))}
           </tbody>

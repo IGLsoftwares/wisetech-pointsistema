@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronsRight, X } from 'lucide-react';
+import { ChevronsLeft, ChevronsRight, FlaskConical, X } from 'lucide-react';
 import { NavLink } from 'react-router';
 import { Logo } from '@/components/brand/Logo';
 import { useAuth } from '@/contexts/AuthContext';
@@ -65,7 +65,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onCloseMobil
 
         <div className="border-t border-line p-3">
           {!collapsed && user?.company.isDemo && (
-            <div className="mb-2 hidden rounded-lg border border-warning/25 bg-warning-soft px-3 py-2 text-xs text-warning lg:block">Ambiente de demonstração · dados fictícios</div>
+            <div className="mb-2 hidden items-center gap-2 rounded-lg border border-warning/25 bg-warning-soft px-3 py-2 text-xs text-fg lg:flex"><FlaskConical className="size-3.5 shrink-0 text-warning" aria-hidden />Ambiente de demonstração · dados fictícios</div>
           )}
           <button
             onClick={onToggleCollapsed}

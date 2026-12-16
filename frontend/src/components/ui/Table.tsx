@@ -8,7 +8,7 @@ export function Table({ className, ...rest }: HTMLAttributes<HTMLTableElement>) 
     </div>
   );
 }
-export const THead = (p: HTMLAttributes<HTMLTableSectionElement>) => <thead {...p} className={cn('border-b border-line text-xs text-muted', p.className)} />;
+export const THead = (p: HTMLAttributes<HTMLTableSectionElement>) => <thead {...p} className={cn('border-b border-line text-[11px] tracking-wide text-muted uppercase', p.className)} />;
 export const TBody = (p: HTMLAttributes<HTMLTableSectionElement>) => <tbody {...p} className={cn('divide-y divide-line', p.className)} />;
 export const Th = ({ className, ...p }: ThHTMLAttributes<HTMLTableCellElement>) => <th className={cn('px-5 py-2.5 font-medium whitespace-nowrap', className)} {...p} />;
 export const Td = ({ className, ...p }: TdHTMLAttributes<HTMLTableCellElement>) => <td className={cn('px-5 py-3 align-middle', className)} {...p} />;

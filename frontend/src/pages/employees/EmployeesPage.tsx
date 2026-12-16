@@ -65,12 +65,12 @@ export function EmployeesPage() {
                   {q.data!.data.map((e) => (
                     <Tr key={e.id}>
                       <Td>
-                        <Link to={`/colaboradores/${e.id}`} className="flex items-center gap-3 hover:text-primary">
+                        <Link to={`/colaboradores/${e.id}`} className="flex items-center gap-3 hover:underline underline-offset-2">
                           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-elevated text-xs font-semibold text-muted">{initials(e.fullName)}</span>
                           <span className="min-w-0"><span className="block truncate font-medium">{e.fullName}</span><span className="block truncate text-xs text-muted">{e.email ?? '—'}</span></span>
                         </Link>
                       </Td>
-                      <Td className="tabular">{e.registration}</Td>
+                      <Td className="tabular whitespace-nowrap">{e.registration}</Td>
                       <Td className="hidden text-muted lg:table-cell">{e.position.name} · {e.department.name}</Td>
                       <Td className="hidden md:table-cell">{e.currentSchedule ? e.currentSchedule.name : <Badge tone="warning">Sem jornada</Badge>}</Td>
                       <Td className="tabular hidden text-muted xl:table-cell">{fmtDate(e.admissionDate)}</Td>

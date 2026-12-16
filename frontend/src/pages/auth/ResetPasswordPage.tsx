@@ -39,14 +39,14 @@ export function ResetPasswordPage() {
       <h2 className="text-2xl font-semibold tracking-tight">Criar nova senha</h2>
       {!token ? (
         <Alert tone="error" className="mt-6" title="Link inválido">
-          O link de redefinição está incompleto. <Link to="/recuperar-senha" className="text-primary hover:underline">Solicite um novo link</Link>.
+          O link de redefinição está incompleto. <Link to="/recuperar-senha" className="link">Solicite um novo link</Link>.
         </Alert>
       ) : done ? (
         <div className="mt-8 rounded-2xl border border-line bg-card p-6 text-center">
           <CheckCircle2 className="mx-auto size-8 text-success" aria-hidden />
           <p className="mt-3 font-medium">Senha redefinida</p>
           <p className="mt-1 text-sm text-muted">Por segurança, todas as sessões anteriores foram encerradas.</p>
-          <Link to="/login" className="mt-5 inline-block text-sm text-primary hover:underline">
+          <Link to="/login" className="mt-5 inline-block text-sm link">
             Ir para o login
           </Link>
         </div>
@@ -54,7 +54,7 @@ export function ResetPasswordPage() {
         <form onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-4">
           {error && (
             <Alert tone="error">
-              {error} <Link to="/recuperar-senha" className="text-primary hover:underline">Solicitar novo link</Link>
+              {error} <Link to="/recuperar-senha" className="link">Solicitar novo link</Link>
             </Alert>
           )}
           <Input label="Nova senha" type="password" autoComplete="new-password" icon={<Lock />} error={errors.password?.message} {...register('password')} />

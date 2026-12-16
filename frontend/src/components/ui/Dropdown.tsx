@@ -52,7 +52,7 @@ export function MenuItem({ icon, children, onClick, tone }: { icon?: ReactNode; 
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-elevated [&_svg]:size-4 [&_svg]:text-subtle',
-        tone === 'danger' && 'text-danger [&_svg]:text-danger',
+        tone === 'danger' && '[&_svg]:text-danger',
       )}
     >
       {icon}

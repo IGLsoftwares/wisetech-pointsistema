@@ -53,7 +53,7 @@ export function ProfilePage() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="p-6">
           <div className="flex items-center gap-4">
-            <span className="grid size-14 place-items-center rounded-full bg-primary-soft text-lg font-semibold text-primary">{initials(user!.name)}</span>
+            <span className="grid size-14 place-items-center rounded-full bg-primary-soft text-lg font-semibold text-fg">{initials(user!.name)}</span>
             <div className="min-w-0">
               <p className="truncate font-semibold">{user!.name}</p>
               <p className="truncate text-sm text-muted">{user!.email}</p>

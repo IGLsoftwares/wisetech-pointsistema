@@ -19,7 +19,7 @@ export function Logo({ collapsed, className }: { collapsed?: boolean; className?
       {!collapsed && (
         <div className="leading-none">
           <span className="block text-[15px] font-semibold tracking-tight">
-            WiseTech <span className="text-primary">Point</span>
+            WiseTech <span className="font-medium text-muted">Point</span>
           </span>
           <span className="mt-1 block text-[10px] font-medium tracking-[0.14em] text-subtle uppercase">Gestão de ponto</span>
         </div>

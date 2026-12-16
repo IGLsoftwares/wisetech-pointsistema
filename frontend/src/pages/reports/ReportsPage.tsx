@@ -85,7 +85,7 @@ export function ReportsPage() {
               : p && (
                 <div>
                   <div className="border-b border-line px-5 py-4">
-                    <p className="text-xs font-medium text-primary">WiseTech Point</p>
+                    <p className="text-xs font-medium text-muted">WiseTech Point</p>
                     <h2 className="text-lg font-semibold">{p.title}</h2>
                     <p className="text-xs text-muted">Gerado em {formatDateTime(p.meta.generatedAt, tz)} por {p.meta.generatedBy} · {p.meta.filters.map((x) => `${x.label}: ${x.value}`).join(' · ')}</p>
                   </div>

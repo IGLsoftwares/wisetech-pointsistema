@@ -18,16 +18,16 @@ interface FieldWrapProps {
 
 export function FieldWrap({ label, error, hint, id, children, required, className }: FieldWrapProps) {
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('flex flex-col gap-1.5', className, 'max-sm:w-full')}>
       {label && (
         <label htmlFor={id} className="text-sm font-medium text-fg">
           {label}
-          {required && <span className="ml-0.5 text-danger">*</span>}
+          {required && <span className="ml-0.5 text-muted">*</span>}
         </label>
       )}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-danger" role="alert">
+        <p id={`${id}-error`} className="flex items-center gap-1.5 text-xs text-fg before:size-1.5 before:shrink-0 before:rounded-full before:bg-danger" role="alert">
           {error}
         </p>
       ) : hint ? (

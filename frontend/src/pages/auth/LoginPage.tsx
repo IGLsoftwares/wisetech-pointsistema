@@ -50,7 +50,7 @@ export function LoginPage() {
         <Input label="E-mail" type="email" autoComplete="username" placeholder="seu.email@empresa.com.br" icon={<Mail />} error={errors.email?.message} {...register('email')} />
         <Input label="Senha" type="password" autoComplete="current-password" placeholder="••••••••••" icon={<Lock />} error={errors.password?.message} {...register('password')} />
         <div className="-mt-1 flex justify-end">
-          <Link to="/recuperar-senha" className="text-sm text-primary hover:underline">
+          <Link to="/recuperar-senha" className="text-sm link">
             Esqueci minha senha
           </Link>
         </div>

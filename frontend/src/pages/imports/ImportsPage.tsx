@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, FileUp, Upload } from 'lucide-react';
+import { Check, CheckCircle2, FileUp, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Tabs } from '@/components/shared';
 import { Badge } from '@/components/ui/Badge';
@@ -55,7 +55,7 @@ function Wizard({ onDone }: { onDone: () => void }) {
   return (
     <Card>
       <ol className="flex flex-wrap gap-2 border-b border-line p-4">
-        {STEPS.map((s, i) => <li key={s} className={cn('flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm', i === step ? 'bg-primary-soft font-medium' : i < step ? 'text-success' : 'text-subtle')}><span className="grid size-5 place-items-center rounded-full border border-current text-xs">{i < step ? '✓' : i + 1}</span>{s}</li>)}
+        {STEPS.map((s, i) => <li key={s} className={cn('flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm', i === step ? 'bg-primary-soft font-medium' : i < step ? 'text-fg' : 'text-muted')}><span className="grid size-5 place-items-center rounded-full border border-current text-xs">{i < step ? <Check className="size-3 text-success" aria-hidden /> : i + 1}</span>{s}</li>)}
       </ol>
       <div className="p-5">
         {step === 0 && (

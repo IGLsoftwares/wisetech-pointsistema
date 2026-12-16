@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router';
 import { Badge } from '@/components/ui/Badge';
 import { Select, type SelectProps } from '@/components/ui/Field';
 import { cn } from '@/lib/cn';
@@ -24,7 +25,7 @@ export function Minutes({ value, signed }: { value: number | null | undefined; s
   const a = Math.abs(value);
   const t = `${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
   if (!signed) return <span className="tabular">{value < 0 ? '-' : ''}{t}</span>;
-  return <span className={cn('tabular font-medium', value > 0 && 'text-success', value < 0 && 'text-danger', value === 0 && 'text-muted')}>{value > 0 ? '+' : value < 0 ? '-' : ''}{t}</span>;
+  return <span className={cn('tabular font-medium', value === 0 && 'text-muted')}>{value > 0 ? '+' : value < 0 ? '-' : ''}{t}</span>;
 }
 
 export function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: { value: T; label: string; count?: number }[] }) {
@@ -76,18 +77,21 @@ export function Drawer({ open, onClose, title, subtitle, children, width = 'max-
   );
 }
 
-export function StatCard({ label, value, hint, icon: Icon, tone = 'primary' }: { label: string; value: ReactNode; hint?: ReactNode; icon: React.ComponentType<{ className?: string }>; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'neutral' }) {
+export function StatCard({ label, value, hint, icon: Icon, tone = 'primary', to }: { label: string; value: ReactNode; hint?: ReactNode; icon: React.ComponentType<{ className?: string }>; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'neutral'; to?: string }) {
   const tones = { primary: 'bg-primary-soft text-primary', success: 'bg-success-soft text-success', warning: 'bg-warning-soft text-warning', danger: 'bg-danger-soft text-danger', neutral: 'bg-elevated text-muted' };
-  return (
-    <div className="rounded-2xl border border-line bg-card p-4 shadow-card transition-transform hover:-translate-y-0.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-muted">{label}</span>
-        <span className={cn('grid size-8 place-items-center rounded-lg', tones[tone])}><Icon className="size-4" /></span>
+  const body = (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <span className={cn('grid size-9 shrink-0 place-items-center rounded-xl', tones[tone])}><Icon className="size-[18px]" /></span>
+        {to && <ArrowUpRight className="size-4 text-muted transition-colors group-hover:text-fg" aria-hidden />}
       </div>
-      <p className="tabular mt-2 text-2xl font-semibold tracking-tight">{value}</p>
-      {hint && <p className="mt-0.5 text-xs text-subtle">{hint}</p>}
-    </div>
+      <p className="metric mt-4 text-2xl sm:text-[28px]">{value}</p>
+      <p className="mt-1 text-sm font-medium">{label}</p>
+      {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
+    </>
   );
+  const cls = 'group block rounded-2xl border border-line bg-card p-4 shadow-card transition-colors hover:border-line-strong sm:p-5';
+  return to ? <Link to={to} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 export function EmployeeSelect({ includeInactive, allLabel = 'Todos os colaboradores', ...props }: SelectProps & { includeInactive?: boolean; allLabel?: string | null }) {
