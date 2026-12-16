@@ -1,4 +1,5 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router';
+import { DEMO } from '@/services/api';
 import { PublicOnly, RequireAuth, RequirePermission } from '@/components/layout/RouteGuards';
 import { AppLayout } from '@/layouts/AppLayout';
 import { NAV_ITEMS } from '@/lib/navigation';
@@ -39,7 +40,7 @@ const PAGES: Record<string, React.ReactNode> = {
   '/configuracoes': <SettingsPage />,
 };
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   { path: '/login', element: <PublicOnly><LoginPage /></PublicOnly>, errorElement: <RouteErrorPage /> },
   { path: '/recuperar-senha', element: <PublicOnly><ForgotPasswordPage /></PublicOnly>, errorElement: <RouteErrorPage /> },
   { path: '/redefinir-senha', element: <ResetPasswordPage />, errorElement: <RouteErrorPage /> },
@@ -63,4 +64,7 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+];
+
+/** A demonstração usa navegação em memória (funciona dentro de quadros isolados e em qualquer hospedagem estática). */
+export const router = DEMO ? createMemoryRouter(routes, { initialEntries: ['/dashboard'] }) : createBrowserRouter(routes);

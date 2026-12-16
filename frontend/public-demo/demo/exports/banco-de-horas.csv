@@ -1,0 +1,23 @@
+﻿WiseTech Point — Banco de horas
+Empresa;Escritório de Advocacia (DEMONSTRAÇÃO)
+Gerado em;15/12/2026, 21:03:45;Por;Analista de RH
+Período;01/12/2026 a 15/12/2026
+
+Seção;Data;Tipo;Descrição;Quantidade;Saldo;Responsável
+Ana Beatriz Lacerda — matrícula DEMO-001;02/12/2026;Crédito;Plantão de sábado (mutirão de audiências) — acordo de compensação;+04:00;+04:00;Analista de RH
+Ana Beatriz Lacerda — matrícula DEMO-001;02/12/2026;Compensação;Saída antecipada compensada;-02:00;+02:00;Analista de RH
+Ana Beatriz Lacerda — matrícula DEMO-001 — Totais;;;;+02:00;+02:00;
+Bruno Henrique Tavares — matrícula DEMO-002;03/12/2026;Crédito;Revisão de contratos fora do expediente;+03:00;+03:00;Analista de RH
+Bruno Henrique Tavares — matrícula DEMO-002 — Totais;;;;+03:00;+03:00;
+Eduarda Fonseca Lima — matrícula DEMO-005;06/12/2026;Crédito;Mutirão de audiências;+05:00;+05:00;Analista de RH
+Eduarda Fonseca Lima — matrícula DEMO-005;06/12/2026;Compensação;Folga compensatória;-04:00;+01:00;Analista de RH
+Eduarda Fonseca Lima — matrícula DEMO-005 — Totais;;;;+01:00;+01:00;
+Gabriela Martins Costa — matrícula DEMO-007;08/12/2026;Débito;Débito por saída antecipada autorizada;-01:30;-01:30;Analista de RH
+Gabriela Martins Costa — matrícula DEMO-007 — Totais;;;;-01:30;-01:30;
+Natália Barros Freitas — matrícula DEMO-013;07/12/2026;Crédito;Evento institucional;+02:00;+02:00;Analista de RH
+Natália Barros Freitas — matrícula DEMO-013 — Totais;;;;+02:00;+02:00;
+Rafael Monteiro Dias — matrícula DEMO-016;03/12/2026;Crédito;Fechamento mensal do financeiro;+02:30;+02:30;Analista de RH
+Rafael Monteiro Dias — matrícula DEMO-016 — Totais;;;;+02:30;+02:30;
+Vanessa Cunha Araújo — matrícula DEMO-019;06/12/2026;Débito;Ajuste de compensação;-01:00;-01:00;Analista de RH
+Vanessa Cunha Araújo — matrícula DEMO-019;15/12/2026;Estorno;Estorno: Lançado em duplicidade;+01:00;00:00;Analista de RH
+Vanessa Cunha Araújo — matrícula DEMO-019 — Totais;;;;00:00;00:00;

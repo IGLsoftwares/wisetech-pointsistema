@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.tsbuildinfo
 e2e/screenshots/
+dist-demo/

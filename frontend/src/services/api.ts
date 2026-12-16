@@ -8,6 +8,8 @@ import type { ApiErrorBody } from '@/types/api';
  *    e repete a requisição.
  */
 export const API_BASE = '/api/v1';
+/** Build de demonstração: API simulada no navegador com dados fictícios (sem servidor). */
+export const DEMO = import.meta.env.VITE_DEMO === 'true';
 
 export class ApiError extends Error {
   constructor(
@@ -67,6 +69,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Renova a sessão usando o cookie httpOnly. Retorna o novo token ou null. */
 export function refreshSession(): Promise<string | null> {
+  if (DEMO) return import('@/demo/mockApi').then((d) => d.demoRequest('POST', '/auth/refresh')).then((b) => { accessToken = b.accessToken; onSessionRefreshed?.(b); return accessToken; }).catch(() => null);
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -111,6 +114,15 @@ function buildUrl(path: string, query?: RequestOptions['query']): string {
 
 export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Promise<T> {
   const { body, query, skipAuthRetry, headers, ...init } = opts;
+  if (DEMO) {
+    const { demoRequest } = await import('@/demo/mockApi');
+    try {
+      return (await demoRequest(init.method ?? 'GET', path, query ?? {}, body)) as T;
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401 && !skipAuthRetry) onSessionLost?.();
+      throw e;
+    }
+  }
   const doFetch = () => {
     const h = new Headers(headers);
     if (body !== undefined) h.set('Content-Type', 'application/json');
@@ -159,6 +171,7 @@ export const api = {
 
 /** Envio multipart (arquivos). O token é anexado e a sessão é renovada se necessário. */
 export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  if (DEMO) return (await import('@/demo/mockApi')).demoRequest('POST', path, {}, form) as Promise<T>;
   const send = () => fetch(`${API_BASE}${path}`, { method: 'POST', body: form, credentials: 'include', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} });
   let res = await send().catch(() => {
     throw new ApiError(0, 'Sem conexão com o servidor.', 'NETWORK_ERROR');
@@ -170,6 +183,7 @@ export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
 
 /** Download autenticado (relatórios, anexos): salva o arquivo pelo navegador. */
 export async function apiDownload(path: string, query?: RequestOptions['query'], fallbackName = 'arquivo'): Promise<void> {
+  if (DEMO) return (await import('@/demo/mockApi')).demoDownload(path, query ?? {});
   const url = buildUrl(path, query);
   const get = () => fetch(url, { credentials: 'include', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} });
   let res = await get();

@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/Field';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { loginSchema, type LoginForm } from '@/schemas/auth.schemas';
-import { ApiError } from '@/services/api';
+import { ApiError, DEMO } from '@/services/api';
 
 export function LoginPage() {
   const { login, sessionEndedReason } = useAuth();
@@ -22,7 +22,7 @@ export function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
 
-  const onSubmit = handleSubmit(async ({ email, password }) => {
+  const enter = async (email: string, password: string) => {
     setError(null);
     try {
       const user = await login(email, password);
@@ -32,7 +32,8 @@ export function LoginPage() {
       const err = e instanceof ApiError ? e : null;
       setError({ message: err?.message ?? 'Não foi possível entrar. Tente novamente.', locked: err?.code === 'ACCOUNT_LOCKED' });
     }
-  });
+  };
+  const onSubmit = handleSubmit(({ email, password }) => enter(email, password));
 
   return (
     <AuthLayout>
@@ -57,6 +58,16 @@ export function LoginPage() {
           Entrar
         </Button>
       </form>
+      {DEMO && (
+        <div className="mt-6 rounded-2xl border border-warning/30 bg-warning-soft p-4">
+          <p className="text-sm font-semibold">Demonstração com dados fictícios</p>
+          <p className="mt-1 text-xs text-muted">Escolha um perfil para explorar o sistema. Nenhum dado real é utilizado e as alterações ficam apenas neste navegador.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={() => enter('admin@wisetech.demo', 'demonstracao')}>Entrar como Administrador</Button>
+            <Button variant="secondary" onClick={() => enter('rh@wisetech.demo', 'demonstracao')}>Entrar como RH</Button>
+          </div>
+        </div>
+      )}
       <p className="mt-8 text-center text-xs text-subtle">Conexão protegida. Tentativas de acesso são registradas.</p>
     </AuthLayout>
   );

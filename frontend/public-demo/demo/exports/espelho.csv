@@ -1,0 +1,326 @@
+﻿WiseTech Point — Espelho de ponto
+Empresa;Escritório de Advocacia (DEMONSTRAÇÃO)
+Gerado em;15/12/2026, 21:03:44;Por;Analista de RH
+Período;01/12/2026 a 15/12/2026
+
+Seção;Data;Dia;Entrada;Saída int.;Retorno;Saída;Previsto;Trabalhado;Saldo;Situação
+Ana Beatriz Lacerda — matrícula DEMO-001;01/12/2026;Ter;07:57;11:58;13:02;18:18;08:00;09:17;+01:17;Hora extra
+Ana Beatriz Lacerda — matrícula DEMO-001;02/12/2026;Qua;07:58;12:00;13:05;17:00;08:00;07:57;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;03/12/2026;Qui;07:59;11:57;13:01;17:03;08:00;08:00;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;04/12/2026;Sex;08:02;12:03;13:03;16:17;08:00;07:15;-00:45;Saída antecipada
+Ana Beatriz Lacerda — matrícula DEMO-001;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Ana Beatriz Lacerda — matrícula DEMO-001;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Ana Beatriz Lacerda — matrícula DEMO-001;07/12/2026;Seg;—;—;—;—;08:00;00:00;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Ana Beatriz Lacerda — matrícula DEMO-001;09/12/2026;Qua;07:57;12:01;13:02;17:00;08:00;08:02;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;10/12/2026;Qui;08:01;11:56;13:00;17:03;08:00;07:58;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;11/12/2026;Sex;08:04;11:59;13:01;17:00;08:00;07:54;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Ana Beatriz Lacerda — matrícula DEMO-001;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Ana Beatriz Lacerda — matrícula DEMO-001;14/12/2026;Seg;07:58;11:56;13:00;17:02;08:00;08:00;00:00;Normal
+Ana Beatriz Lacerda — matrícula DEMO-001;15/12/2026;Ter;08:00;11:57;13:02;17:01;08:00;07:56;00:00;Incompleto
+Ana Beatriz Lacerda — matrícula DEMO-001 — Totais;;;;;;;80:00;72:19;+00:32;
+Bruno Henrique Tavares — matrícula DEMO-002;01/12/2026;Ter;08:02;12:01;13:03;17:00;08:00;07:56;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;02/12/2026;Qua;08:01;11:58;13:03;17:01;08:00;07:55;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;03/12/2026;Qui;08:10;11:59;13:05;17:01;08:00;07:45;-00:15;Atrasado
+Bruno Henrique Tavares — matrícula DEMO-002;04/12/2026;Sex;08:00;12:00;13:04;17:43;08:00;08:39;+00:39;Hora extra
+Bruno Henrique Tavares — matrícula DEMO-002;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Bruno Henrique Tavares — matrícula DEMO-002;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Bruno Henrique Tavares — matrícula DEMO-002;07/12/2026;Seg;08:03;11:59;13:02;16:59;08:00;07:53;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Bruno Henrique Tavares — matrícula DEMO-002;09/12/2026;Qua;08:01;11:58;13:02;16:57;08:00;07:52;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;10/12/2026;Qui;08:02;11:59;13:00;17:03;08:00;08:00;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;11/12/2026;Sex;07:57;11:59;13:01;17:03;08:00;08:04;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Bruno Henrique Tavares — matrícula DEMO-002;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Bruno Henrique Tavares — matrícula DEMO-002;14/12/2026;Seg;08:04;11:57;13:02;17:00;08:00;07:51;00:00;Normal
+Bruno Henrique Tavares — matrícula DEMO-002;15/12/2026;Ter;07:56;12:03;13:04;15:49;08:00;06:52;-01:08;Saída antecipada
+Bruno Henrique Tavares — matrícula DEMO-002 — Totais;;;;;;;80:00;78:47;-00:44;
+Carla Menezes Duarte — matrícula DEMO-003;01/12/2026;Ter;08:03;11:57;13:03;16:59;08:00;07:50;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;02/12/2026;Qua;08:03;12:01;13:07;16:57;08:00;07:48;-00:12;Normal
+Carla Menezes Duarte — matrícula DEMO-003;03/12/2026;Qui;—;—;—;—;08:00;00:00;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;04/12/2026;Sex;08:04;12:00;13:05;17:02;08:00;07:53;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Carla Menezes Duarte — matrícula DEMO-003;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Carla Menezes Duarte — matrícula DEMO-003;07/12/2026;Seg;07:56;11:57;13:01;17:03;08:00;08:03;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Carla Menezes Duarte — matrícula DEMO-003;09/12/2026;Qua;08:04;11:59;12:59;17:00;08:00;07:56;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;10/12/2026;Qui;07:57;12:04;13:05;16:58;08:00;08:00;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;11/12/2026;Sex;07:56;12:00;13:02;17:03;08:00;08:05;+00:35;Hora extra
+Carla Menezes Duarte — matrícula DEMO-003;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Carla Menezes Duarte — matrícula DEMO-003;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Carla Menezes Duarte — matrícula DEMO-003;14/12/2026;Seg;07:59;11:59;13:04;17:01;08:00;07:57;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003;15/12/2026;Ter;08:01;11:59;13:02;17:01;08:00;07:57;00:00;Normal
+Carla Menezes Duarte — matrícula DEMO-003 — Totais;;;;;;;80:00;71:29;+00:23;
+Daniel Souza Prado — matrícula DEMO-004;01/12/2026;Ter;08:00;12:03;13:05;16:58;08:00;07:56;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;02/12/2026;Qua;07:57;12:00;13:03;17:01;08:00;08:01;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;03/12/2026;Qui;08:00;12:00;13:01;17:00;08:00;07:59;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;04/12/2026;Sex;07:59;11:57;13:02;17:04;08:00;08:00;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Daniel Souza Prado — matrícula DEMO-004;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Daniel Souza Prado — matrícula DEMO-004;07/12/2026;Seg;07:58;12:00;13:00;17:04;08:00;08:06;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Daniel Souza Prado — matrícula DEMO-004;09/12/2026;Qua;08:01;12:00;13:02;17:48;08:00;08:45;+00:45;Hora extra
+Daniel Souza Prado — matrícula DEMO-004;10/12/2026;Qui;07:56;11:56;13:02;17:03;08:00;08:01;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;11/12/2026;Sex;07:59;12:02;13:08;16:57;08:00;07:52;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Daniel Souza Prado — matrícula DEMO-004;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Daniel Souza Prado — matrícula DEMO-004;14/12/2026;Seg;08:02;11:57;13:03;17:00;08:00;07:52;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004;15/12/2026;Ter;07:57;12:04;13:04;17:02;08:00;08:05;00:00;Normal
+Daniel Souza Prado — matrícula DEMO-004 — Totais;;;;;;;80:00;80:37;+00:45;
+Eduarda Fonseca Lima — matrícula DEMO-005;01/12/2026;Ter;08:01;11:59;13:00;16:59;08:00;07:57;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;02/12/2026;Qua;08:19;11:56;13:00;17:03;08:00;07:40;-00:20;Atrasado
+Eduarda Fonseca Lima — matrícula DEMO-005;03/12/2026;Qui;08:03;11:58;13:01;16:57;08:00;07:51;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;04/12/2026;Sex;08:02;11:56;13:02;17:03;08:00;07:55;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Eduarda Fonseca Lima — matrícula DEMO-005;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Eduarda Fonseca Lima — matrícula DEMO-005;07/12/2026;Seg;08:39;—;—;11:59;08:00;03:20;00:00;Incompleto
+Eduarda Fonseca Lima — matrícula DEMO-005;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Eduarda Fonseca Lima — matrícula DEMO-005;09/12/2026;Qua;07:59;12:02;13:05;18:29;08:00;09:27;+01:27;Hora extra
+Eduarda Fonseca Lima — matrícula DEMO-005;10/12/2026;Qui;08:03;11:58;13:01;17:04;08:00;07:58;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;11/12/2026;Sex;07:59;12:00;13:02;17:02;08:00;08:01;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Eduarda Fonseca Lima — matrícula DEMO-005;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Eduarda Fonseca Lima — matrícula DEMO-005;14/12/2026;Seg;07:59;12:00;13:02;17:02;08:00;08:01;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005;15/12/2026;Ter;07:59;11:57;12:59;16:59;08:00;07:58;00:00;Normal
+Eduarda Fonseca Lima — matrícula DEMO-005 — Totais;;;;;;;80:00;76:08;+01:07;
+Felipe Andrade Rocha — matrícula DEMO-006;01/12/2026;Ter;08:00;11:59;13:05;15:55;08:00;06:49;-01:11;Saída antecipada
+Felipe Andrade Rocha — matrícula DEMO-006;02/12/2026;Qua;07:58;12:04;13:08;17:01;08:00;07:59;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006;03/12/2026;Qui;08:11;—;—;11:58;08:00;03:47;00:00;Incompleto
+Felipe Andrade Rocha — matrícula DEMO-006;04/12/2026;Sex;08:18;11:56;12:57;16:58;08:00;07:39;-00:21;Atrasado
+Felipe Andrade Rocha — matrícula DEMO-006;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Felipe Andrade Rocha — matrícula DEMO-006;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Felipe Andrade Rocha — matrícula DEMO-006;07/12/2026;Seg;07:59;12:00;13:01;17:02;08:00;08:02;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Felipe Andrade Rocha — matrícula DEMO-006;09/12/2026;Qua;07:58;11:59;13:01;16:59;08:00;07:59;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006;10/12/2026;Qui;08:03;11:59;13:03;17:04;08:00;07:57;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006;11/12/2026;Sex;08:02;12:03;13:08;18:54;08:00;09:47;+01:47;Hora extra
+Felipe Andrade Rocha — matrícula DEMO-006;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Felipe Andrade Rocha — matrícula DEMO-006;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Felipe Andrade Rocha — matrícula DEMO-006;14/12/2026;Seg;07:58;12:01;13:02;17:00;08:00;08:01;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006;15/12/2026;Ter;07:58;11:59;13:04;16:59;08:00;07:56;00:00;Normal
+Felipe Andrade Rocha — matrícula DEMO-006 — Totais;;;;;;;80:00;75:56;+00:15;
+Gabriela Martins Costa — matrícula DEMO-007;01/12/2026;Ter;07:56;12:03;13:07;17:04;08:00;08:04;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;02/12/2026;Qua;08:03;12:00;13:01;17:03;08:00;07:59;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;03/12/2026;Qui;08:01;12:01;13:04;16:59;08:00;07:55;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;04/12/2026;Sex;07:59;11:58;12:59;17:01;08:00;08:01;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Gabriela Martins Costa — matrícula DEMO-007;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Gabriela Martins Costa — matrícula DEMO-007;07/12/2026;Seg;08:00;12:01;13:07;16:58;08:00;07:52;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Gabriela Martins Costa — matrícula DEMO-007;09/12/2026;Qua;08:00;12:02;13:04;16:57;08:00;07:55;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;10/12/2026;Qui;08:04;12:01;13:03;17:03;08:00;07:57;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;11/12/2026;Sex;07:58;11:57;12:57;16:59;08:00;08:01;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Gabriela Martins Costa — matrícula DEMO-007;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Gabriela Martins Costa — matrícula DEMO-007;14/12/2026;Seg;08:01;12:02;13:04;17:03;08:00;08:00;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007;15/12/2026;Ter;07:57;11:58;12:59;17:02;08:00;08:04;00:00;Normal
+Gabriela Martins Costa — matrícula DEMO-007 — Totais;;;;;;;80:00;79:48;00:00;
+Heitor Campos Ribeiro — matrícula DEMO-008;01/12/2026;Ter;08:03;12:01;13:04;16:08;08:00;07:02;-00:58;Saída antecipada
+Heitor Campos Ribeiro — matrícula DEMO-008;02/12/2026;Qua;08:20;12:02;13:06;17:04;08:00;07:40;-00:20;Atrasado
+Heitor Campos Ribeiro — matrícula DEMO-008;03/12/2026;Qui;08:02;12:02;13:07;17:03;08:00;07:56;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;04/12/2026;Sex;08:00;12:00;13:00;17:01;08:00;08:01;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Heitor Campos Ribeiro — matrícula DEMO-008;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Heitor Campos Ribeiro — matrícula DEMO-008;07/12/2026;Seg;08:00;11:59;13:01;16:56;08:00;07:54;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Heitor Campos Ribeiro — matrícula DEMO-008;09/12/2026;Qua;07:58;12:04;13:09;17:01;08:00;07:58;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;10/12/2026;Qui;07:56;12:00;13:06;17:02;08:00;08:00;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;11/12/2026;Sex;07:56;12:01;13:06;17:04;08:00;08:03;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Heitor Campos Ribeiro — matrícula DEMO-008;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Heitor Campos Ribeiro — matrícula DEMO-008;14/12/2026;Seg;08:02;12:03;13:08;16:57;08:00;07:50;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008;15/12/2026;Ter;08:00;12:04;13:09;16:57;08:00;07:52;00:00;Normal
+Heitor Campos Ribeiro — matrícula DEMO-008 — Totais;;;;;;;80:00;78:16;-01:18;
+Isabela Nogueira Pires — matrícula DEMO-009;01/12/2026;Ter;13:28;—;—;18:57;06:00;05:29;-00:31;Atrasado
+Isabela Nogueira Pires — matrícula DEMO-009;02/12/2026;Qua;13:02;—;—;18:58;06:00;05:56;00:00;Normal
+Isabela Nogueira Pires — matrícula DEMO-009;03/12/2026;Qui;12:59;—;—;19:01;06:00;06:02;00:00;Normal
+Isabela Nogueira Pires — matrícula DEMO-009;04/12/2026;Sex;13:00;—;—;18:59;06:00;05:59;00:00;Normal
+Isabela Nogueira Pires — matrícula DEMO-009;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Isabela Nogueira Pires — matrícula DEMO-009;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Isabela Nogueira Pires — matrícula DEMO-009;07/12/2026;Seg;13:03;—;—;19:02;06:00;05:59;00:00;Normal
+Isabela Nogueira Pires — matrícula DEMO-009;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Isabela Nogueira Pires — matrícula DEMO-009;09/12/2026;Qua;13:30;—;—;18:57;06:00;05:27;00:00;Atrasado
+Isabela Nogueira Pires — matrícula DEMO-009;10/12/2026;Qui;13:04;—;—;20:38;06:00;07:34;+01:34;Hora extra
+Isabela Nogueira Pires — matrícula DEMO-009;11/12/2026;Sex;13:32;—;—;19:02;06:00;05:30;-00:30;Atrasado
+Isabela Nogueira Pires — matrícula DEMO-009;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Isabela Nogueira Pires — matrícula DEMO-009;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Isabela Nogueira Pires — matrícula DEMO-009;14/12/2026;Seg;12:57;—;—;19:02;06:00;06:05;00:00;Normal
+Isabela Nogueira Pires — matrícula DEMO-009;15/12/2026;Ter;—;—;—;—;06:00;00:00;-06:00;Falta
+Isabela Nogueira Pires — matrícula DEMO-009 — Totais;;;;;;;60:00;54:01;-05:27;
+João Pedro Albuquerque — matrícula DEMO-010;01/12/2026;Ter;13:00;—;—;19:02;06:00;06:02;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;02/12/2026;Qua;12:59;—;—;18:58;06:00;05:59;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;03/12/2026;Qui;13:04;—;—;19:04;06:00;06:00;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;04/12/2026;Sex;13:04;—;—;19:03;06:00;05:59;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+João Pedro Albuquerque — matrícula DEMO-010;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+João Pedro Albuquerque — matrícula DEMO-010;07/12/2026;Seg;13:01;—;—;18:57;06:00;05:56;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+João Pedro Albuquerque — matrícula DEMO-010;09/12/2026;Qua;13:03;—;—;18:57;06:00;05:54;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;10/12/2026;Qui;12:56;—;—;19:02;06:00;06:06;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;11/12/2026;Sex;12:59;—;—;19:04;06:00;06:05;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+João Pedro Albuquerque — matrícula DEMO-010;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+João Pedro Albuquerque — matrícula DEMO-010;14/12/2026;Seg;13:02;—;—;19:01;06:00;05:59;00:00;Normal
+João Pedro Albuquerque — matrícula DEMO-010;15/12/2026;Ter;13:02;—;—;18:58;06:00;05:56;00:00;Incompleto
+João Pedro Albuquerque — matrícula DEMO-010 — Totais;;;;;;;60:00;59:56;00:00;
+Larissa Teixeira Moura — matrícula DEMO-011;01/12/2026;Ter;12:59;—;—;19:03;06:00;06:04;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;02/12/2026;Qua;13:03;—;—;19:01;06:00;05:58;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;03/12/2026;Qui;12:57;—;—;19:00;06:00;06:03;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;04/12/2026;Sex;13:02;—;—;19:02;06:00;06:00;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Larissa Teixeira Moura — matrícula DEMO-011;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Larissa Teixeira Moura — matrícula DEMO-011;07/12/2026;Seg;12:56;—;—;19:42;06:00;06:46;+00:46;Hora extra
+Larissa Teixeira Moura — matrícula DEMO-011;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Larissa Teixeira Moura — matrícula DEMO-011;09/12/2026;Qua;13:01;—;—;19:43;06:00;06:42;+00:42;Hora extra
+Larissa Teixeira Moura — matrícula DEMO-011;10/12/2026;Qui;13:02;—;—;19:00;06:00;05:58;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;11/12/2026;Sex;13:01;—;—;18:58;06:00;05:57;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Larissa Teixeira Moura — matrícula DEMO-011;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Larissa Teixeira Moura — matrícula DEMO-011;14/12/2026;Seg;12:58;—;—;18:57;06:00;05:59;00:00;Normal
+Larissa Teixeira Moura — matrícula DEMO-011;15/12/2026;Ter;12:58;—;—;18:57;06:00;05:59;00:00;Incompleto
+Larissa Teixeira Moura — matrícula DEMO-011 — Totais;;;;;;;60:00;61:26;+01:28;
+Marcelo Vieira Santana — matrícula DEMO-012;01/12/2026;Ter;12:58;—;—;19:00;06:00;06:02;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;02/12/2026;Qua;13:04;—;—;19:04;06:00;06:00;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;03/12/2026;Qui;12:59;—;—;19:04;06:00;06:05;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;04/12/2026;Sex;—;—;—;—;06:00;00:00;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Marcelo Vieira Santana — matrícula DEMO-012;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Marcelo Vieira Santana — matrícula DEMO-012;07/12/2026;Seg;13:14;—;—;18:59;06:00;05:45;-00:15;Atrasado
+Marcelo Vieira Santana — matrícula DEMO-012;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Marcelo Vieira Santana — matrícula DEMO-012;09/12/2026;Qua;13:23;—;—;18:57;06:00;05:34;-00:26;Atrasado
+Marcelo Vieira Santana — matrícula DEMO-012;10/12/2026;Qui;12:57;—;—;19:03;06:00;06:06;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;11/12/2026;Sex;13:01;—;—;19:03;06:00;06:02;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Marcelo Vieira Santana — matrícula DEMO-012;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Marcelo Vieira Santana — matrícula DEMO-012;14/12/2026;Seg;12:59;—;—;19:04;06:00;06:05;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012;15/12/2026;Ter;13:01;—;—;19:03;06:00;06:02;00:00;Normal
+Marcelo Vieira Santana — matrícula DEMO-012 — Totais;;;;;;;60:00;53:41;-00:41;
+Natália Barros Freitas — matrícula DEMO-013;01/12/2026;Ter;07:57;12:03;13:06;17:03;08:00;08:03;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;02/12/2026;Qua;08:03;12:01;13:04;17:02;08:00;07:56;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;03/12/2026;Qui;07:58;12:00;13:00;16:57;08:00;07:59;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;04/12/2026;Sex;07:59;12:00;13:00;17:02;08:00;08:03;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Natália Barros Freitas — matrícula DEMO-013;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Natália Barros Freitas — matrícula DEMO-013;07/12/2026;Seg;08:40;11:58;13:03;17:02;08:00;07:17;00:00;Atrasado
+Natália Barros Freitas — matrícula DEMO-013;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Natália Barros Freitas — matrícula DEMO-013;09/12/2026;Qua;07:58;12:02;13:06;17:01;08:00;07:59;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;10/12/2026;Qui;08:02;12:04;13:08;18:49;08:00;09:43;+01:43;Hora extra
+Natália Barros Freitas — matrícula DEMO-013;11/12/2026;Sex;07:59;12:01;13:03;16:57;08:00;07:56;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Natália Barros Freitas — matrícula DEMO-013;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Natália Barros Freitas — matrícula DEMO-013;14/12/2026;Seg;08:00;12:02;13:03;16:59;08:00;07:58;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013;15/12/2026;Ter;08:04;11:57;12:58;16:56;08:00;07:51;00:00;Normal
+Natália Barros Freitas — matrícula DEMO-013 — Totais;;;;;;;80:00;80:45;+01:43;
+Otávio Ramos Cardoso — matrícula DEMO-014;01/12/2026;Ter;07:56;12:00;13:03;17:01;08:00;08:02;00:00;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014;02/12/2026;Qua;08:03;12:01;13:05;16:59;08:00;07:52;00:00;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014;03/12/2026;Qui;07:58;11:59;13:02;17:01;08:00;08:00;00:00;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014;04/12/2026;Sex;08:44;11:58;12:58;17:01;08:00;07:17;-00:43;Atrasado
+Otávio Ramos Cardoso — matrícula DEMO-014;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Otávio Ramos Cardoso — matrícula DEMO-014;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Otávio Ramos Cardoso — matrícula DEMO-014;07/12/2026;Seg;07:59;11:56;12:57;17:00;08:00;08:00;00:00;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Otávio Ramos Cardoso — matrícula DEMO-014;09/12/2026;Qua;08:45;—;—;12:02;08:00;03:17;00:00;Incompleto
+Otávio Ramos Cardoso — matrícula DEMO-014;10/12/2026;Qui;07:56;12:04;13:05;17:54;08:00;08:57;+00:57;Hora extra
+Otávio Ramos Cardoso — matrícula DEMO-014;11/12/2026;Sex;—;—;—;—;08:00;00:00;-08:00;Falta
+Otávio Ramos Cardoso — matrícula DEMO-014;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Otávio Ramos Cardoso — matrícula DEMO-014;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Otávio Ramos Cardoso — matrícula DEMO-014;14/12/2026;Seg;07:59;11:59;13:00;16:58;08:00;07:58;00:00;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014;15/12/2026;Ter;08:03;11:58;13:04;16:57;08:00;07:48;-00:12;Normal
+Otávio Ramos Cardoso — matrícula DEMO-014 — Totais;;;;;;;80:00;67:11;-07:58;
+Paula Regina Azevedo — matrícula DEMO-015;01/12/2026;Ter;08:04;12:04;13:06;17:02;08:00;07:56;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;02/12/2026;Qua;07:58;12:04;13:09;17:02;08:00;07:59;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;03/12/2026;Qui;08:35;12:03;13:05;17:00;08:00;07:23;-00:37;Atrasado
+Paula Regina Azevedo — matrícula DEMO-015;04/12/2026;Sex;08:01;11:59;13:03;17:04;08:00;07:59;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Paula Regina Azevedo — matrícula DEMO-015;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Paula Regina Azevedo — matrícula DEMO-015;07/12/2026;Seg;—;—;—;—;08:00;00:00;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Paula Regina Azevedo — matrícula DEMO-015;09/12/2026;Qua;08:02;11:58;13:01;17:00;08:00;07:55;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;10/12/2026;Qui;08:00;11:57;12:58;16:59;08:00;07:58;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;11/12/2026;Sex;08:00;12:03;13:05;16:58;08:00;07:56;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Paula Regina Azevedo — matrícula DEMO-015;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Paula Regina Azevedo — matrícula DEMO-015;14/12/2026;Seg;08:03;12:02;13:03;16:59;08:00;07:55;00:00;Normal
+Paula Regina Azevedo — matrícula DEMO-015;15/12/2026;Ter;08:42;12:01;13:06;17:02;08:00;07:15;-00:45;Atrasado
+Paula Regina Azevedo — matrícula DEMO-015 — Totais;;;;;;;80:00;70:16;-01:22;
+Rafael Monteiro Dias — matrícula DEMO-016;01/12/2026;Ter;08:01;11:59;13:01;16:57;08:00;07:54;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;02/12/2026;Qua;07:59;12:02;13:04;16:56;08:00;07:55;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;03/12/2026;Qui;—;—;—;—;08:00;00:00;-08:00;Falta
+Rafael Monteiro Dias — matrícula DEMO-016;04/12/2026;Sex;08:02;11:57;12:59;16:57;08:00;07:53;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Rafael Monteiro Dias — matrícula DEMO-016;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Rafael Monteiro Dias — matrícula DEMO-016;07/12/2026;Seg;07:59;12:04;13:05;16:25;08:00;07:25;-00:35;Saída antecipada
+Rafael Monteiro Dias — matrícula DEMO-016;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Rafael Monteiro Dias — matrícula DEMO-016;09/12/2026;Qua;08:38;—;—;12:02;08:00;03:24;00:00;Incompleto
+Rafael Monteiro Dias — matrícula DEMO-016;10/12/2026;Qui;07:59;11:59;12:59;16:57;08:00;07:58;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;11/12/2026;Sex;07:56;12:02;13:04;17:00;08:00;08:02;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Rafael Monteiro Dias — matrícula DEMO-016;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Rafael Monteiro Dias — matrícula DEMO-016;14/12/2026;Seg;07:59;12:04;13:05;16:59;08:00;07:59;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016;15/12/2026;Ter;07:57;11:57;13:02;17:02;08:00;08:00;00:00;Normal
+Rafael Monteiro Dias — matrícula DEMO-016 — Totais;;;;;;;80:00;66:30;-08:35;
+Sabrina Lopes Carvalho — matrícula DEMO-017;01/12/2026;Ter;07:02;10:59;11:59;14:41;08:00;06:39;-01:21;Saída antecipada
+Sabrina Lopes Carvalho — matrícula DEMO-017;02/12/2026;Qua;06:57;10:57;12:00;15:57;08:00;07:57;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;03/12/2026;Qui;07:01;11:00;12:05;16:03;08:00;07:57;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;04/12/2026;Sex;07:03;11:02;12:04;16:00;08:00;07:55;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Sabrina Lopes Carvalho — matrícula DEMO-017;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Sabrina Lopes Carvalho — matrícula DEMO-017;07/12/2026;Seg;07:01;10:57;12:00;15:59;08:00;07:55;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Sabrina Lopes Carvalho — matrícula DEMO-017;09/12/2026;Qua;07:02;10:59;12:04;16:00;08:00;07:53;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;10/12/2026;Qui;06:57;11:03;12:05;15:58;08:00;07:59;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;11/12/2026;Sex;—;—;—;—;08:00;00:00;-08:00;Falta
+Sabrina Lopes Carvalho — matrícula DEMO-017;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Sabrina Lopes Carvalho — matrícula DEMO-017;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Sabrina Lopes Carvalho — matrícula DEMO-017;14/12/2026;Seg;07:02;10:56;12:02;16:04;08:00;07:56;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017;15/12/2026;Ter;07:04;11:03;12:05;16:02;08:00;07:56;00:00;Normal
+Sabrina Lopes Carvalho — matrícula DEMO-017 — Totais;;;;;;;80:00;70:07;-09:21;
+Thiago Moreira Batista — matrícula DEMO-018;01/12/2026;Ter;07:03;11:04;12:10;15:59;08:00;07:50;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;02/12/2026;Qua;07:01;10:56;12:01;16:00;08:00;07:54;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;03/12/2026;Qui;06:57;11:02;12:06;16:04;08:00;08:03;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;04/12/2026;Sex;07:19;11:02;12:03;15:57;08:00;07:37;-00:23;Atrasado
+Thiago Moreira Batista — matrícula DEMO-018;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Thiago Moreira Batista — matrícula DEMO-018;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Thiago Moreira Batista — matrícula DEMO-018;07/12/2026;Seg;06:56;11:02;12:07;16:00;08:00;07:59;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Thiago Moreira Batista — matrícula DEMO-018;09/12/2026;Qua;07:21;11:03;12:09;16:02;08:00;07:35;-00:25;Atrasado
+Thiago Moreira Batista — matrícula DEMO-018;10/12/2026;Qui;06:59;11:03;12:05;15:58;08:00;07:57;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;11/12/2026;Sex;07:15;—;—;11:03;08:00;03:48;00:00;Incompleto
+Thiago Moreira Batista — matrícula DEMO-018;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Thiago Moreira Batista — matrícula DEMO-018;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Thiago Moreira Batista — matrícula DEMO-018;14/12/2026;Seg;06:59;11:04;12:05;16:00;08:00;08:00;00:00;Normal
+Thiago Moreira Batista — matrícula DEMO-018;15/12/2026;Ter;07:03;10:56;11:58;17:16;08:00;09:11;+01:11;Hora extra
+Thiago Moreira Batista — matrícula DEMO-018 — Totais;;;;;;;80:00;75:54;+00:23;
+Vanessa Cunha Araújo — matrícula DEMO-019;01/12/2026;Ter;08:00;11:59;13:05;17:03;08:00;07:57;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;02/12/2026;Qua;07:58;11:57;13:01;16:56;08:00;07:54;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;03/12/2026;Qui;07:58;12:00;13:00;17:01;08:00;08:03;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;04/12/2026;Sex;08:01;12:00;13:03;17:03;08:00;07:59;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Vanessa Cunha Araújo — matrícula DEMO-019;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Vanessa Cunha Araújo — matrícula DEMO-019;07/12/2026;Seg;—;—;—;—;08:00;00:00;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+Vanessa Cunha Araújo — matrícula DEMO-019;09/12/2026;Qua;08:01;11:58;13:00;17:02;08:00;07:59;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;10/12/2026;Qui;07:59;12:03;13:06;16:57;08:00;07:55;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;11/12/2026;Sex;07:58;12:02;13:06;16:57;08:00;07:55;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+Vanessa Cunha Araújo — matrícula DEMO-019;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+Vanessa Cunha Araújo — matrícula DEMO-019;14/12/2026;Seg;08:00;12:02;13:05;16:57;08:00;07:54;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019;15/12/2026;Ter;08:00;12:02;13:02;16:58;08:00;07:58;00:00;Normal
+Vanessa Cunha Araújo — matrícula DEMO-019 — Totais;;;;;;;80:00;71:34;00:00;
+William Pacheco Neves — matrícula DEMO-020;01/12/2026;Ter;08:01;11:56;13:00;18:12;08:00;09:07;+01:07;Hora extra
+William Pacheco Neves — matrícula DEMO-020;02/12/2026;Qua;08:02;11:57;12:59;16:59;08:00;07:55;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;03/12/2026;Qui;07:59;11:57;12:57;16:56;08:00;07:57;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;04/12/2026;Sex;08:00;11:59;13:05;16:58;08:00;07:52;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;05/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+William Pacheco Neves — matrícula DEMO-020;06/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+William Pacheco Neves — matrícula DEMO-020;07/12/2026;Seg;07:57;12:03;13:07;17:02;08:00;08:01;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;08/12/2026;Ter;—;—;—;—;00:00;00:00;00:00;Feriado
+William Pacheco Neves — matrícula DEMO-020;09/12/2026;Qua;08:02;11:59;13:01;18:21;08:00;09:17;+01:17;Hora extra
+William Pacheco Neves — matrícula DEMO-020;10/12/2026;Qui;08:03;12:03;13:04;17:03;08:00;07:59;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;11/12/2026;Sex;08:00;11:59;13:02;16:59;08:00;07:56;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;12/12/2026;Sáb;—;—;—;—;00:00;00:00;00:00;Folga
+William Pacheco Neves — matrícula DEMO-020;13/12/2026;Dom;—;—;—;—;00:00;00:00;00:00;Folga
+William Pacheco Neves — matrícula DEMO-020;14/12/2026;Seg;07:58;11:57;13:02;16:56;08:00;07:53;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020;15/12/2026;Ter;07:57;12:03;13:07;16:57;08:00;07:56;00:00;Normal
+William Pacheco Neves — matrícula DEMO-020 — Totais;;;;;;;80:00;81:53;+02:24;
